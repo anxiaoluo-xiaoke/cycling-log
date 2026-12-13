@@ -125,6 +125,7 @@ nav.nav a:hover{color:var(--text);background:var(--panel-2)}
 .btn-solid{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-solid:hover{background:#e94500;border-color:#e94500;color:#fff}
 .table-wrap{margin-top:16px;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.log td.title{max-width:300px;overflow:hidden;text-overflow:ellipsis}
 table.log{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
 table.log th{
   text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.06em;color:var(--dim);
@@ -286,16 +287,16 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
         <option value="distance-desc">距离：从长到短</option>
         <option value="distance-asc">距离：从短到长</option>
         <option value="duration-desc">时长：从长到短</option>
-        <option value="load-desc">负荷：从高到低</option>
+        <option value="elev-desc">海拔：从高到低</option>
       </select></div>
       <div class="filters-actions"><button class="btn btn-solid" type="button" id="f-apply">应用筛选</button><button class="btn" type="button" id="f-reset">重置</button></div>
     </div>
-    <p class="swipe">← 表格可左右滑动查看时长、均速、负荷</p>
+    <p class="swipe">← 表格可左右滑动查看标题、海拔等列</p>
     <div class="table-wrap">
       <table class="log">
         <thead><tr>
-          <th scope="col">日期</th><th scope="col">运动</th><th scope="col">距离</th>
-          <th scope="col">时长</th><th scope="col">均速</th><th scope="col" id="th-side">负荷</th>
+          <th scope="col">日期</th><th scope="col">标题</th><th scope="col">时间</th>
+          <th scope="col">距离</th><th scope="col">海拔</th><th scope="col">运动</th>
         </tr></thead>
         <tbody id="log-body"></tbody>
       </table>
@@ -545,7 +546,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       if (s === 'distance-desc') return b.distanceKm - a.distanceKm;
       if (s === 'distance-asc') return a.distanceKm - b.distanceKm;
       if (s === 'duration-desc') return b.durationSec - a.durationSec;
-      if (s === 'load-desc') return (b.load || 0) - (a.load || 0);
+      if (s === 'elev-desc') return (b.elevationGain || 0) - (a.elevationGain || 0);
       return (b.date + (b.startTime || '')).localeCompare(a.date + (a.startTime || ''));
     });
     return list;
@@ -558,19 +559,16 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     $('#log-body').innerHTML = slice.map(a => {
       const d = a.day;
       const name = (a.name || '').trim();
+      const titleText = name || sportLabel(a.sport);
       const cells =
         '<td class="date"><time datetime="' + a.date + '">' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日<small>' + a.date.slice(0, 4) + ' · ' + WEEK[d.getDay()] + '</small></time></td>' +
-        '<td>' + (a.url
-          ? '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer" title="' + name.replace(/"/g, '&quot;') + '">' + sportLabel(a.sport) + ' ↗</a>'
-          : sportLabel(a.sport)) + '</td>' +
-        '<td class="num">' + fmtKm(a.distanceKm) + '<small>km</small></td>' +
+        '<td class="title">' + (a.url
+          ? '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer" title="' + titleText.replace(/"/g, '&quot;') + '">' + titleText + ' ↗</a>'
+          : titleText) + '</td>' +
         '<td class="num">' + fmtDur(a.durationSec) + '</td>' +
-        '<td class="num">' + fmtKm1(a.speed) + '<small>km/h</small></td>' +
-        (SIDE_KEY === 'load'
-          ? '<td class="num">' + (a.load != null ? fmtInt(a.load) : '—') + '</td>'
-          : SIDE_KEY === 'elev'
-            ? '<td class="num">' + (a.elevationGain != null ? fmtInt(a.elevationGain) + '<small>m</small>' : '—') + '</td>'
-            : '');
+        '<td class="num">' + fmtKm(a.distanceKm) + '<small>km</small></td>' +
+        '<td class="num">' + (a.elevationGain != null ? fmtInt(a.elevationGain) + '<small>m</small>' : '—') + '</td>' +
+        '<td>' + sportLabel(a.sport) + '</td>';
       return '<tr>' + cells + '</tr>';
     }).join('');
     $('#log-more').hidden = list.length <= shown;
@@ -885,11 +883,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       else if (SIDE_KEY === 'load') { sideBtn.textContent = '负荷'; }
       else { sideBtn.hidden = true; }
     }
-    const thSide = $('#th-side');
-    if (thSide) {
-      if (SIDE_KEY) thSide.textContent = SIDE_LABEL;
-      else thSide.hidden = true;
-    }
+
 
     renderHero();
     renderSummary();
