@@ -295,7 +295,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       <table class="log">
         <thead><tr>
           <th scope="col">日期</th><th scope="col">运动</th><th scope="col">距离</th>
-          <th scope="col">时长</th><th scope="col">均速</th><th scope="col">负荷</th>
+          <th scope="col">时长</th><th scope="col">均速</th><th scope="col" id="th-side">负荷</th>
         </tr></thead>
         <tbody id="log-body"></tbody>
       </table>
@@ -444,6 +444,11 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
   const TOT = sum(YEAR_ACT);
   const first = YEAR_ACT.length ? YEAR_ACT[YEAR_ACT.length - 1].date : '';
   const last = YEAR_ACT.length ? YEAR_ACT[0].date : '';
+  // 有负荷就用负荷，没有就退回爬升（Strava 的相对努力只有戴心率才有）
+  const HAS_LOAD = YEAR_ACT.some(a => a.load != null);
+  const HAS_ELEV = YEAR_ACT.some(a => a.elevationGain != null);
+  const SIDE_KEY = HAS_LOAD ? 'load' : (HAS_ELEV ? 'elev' : '');
+  const SIDE_LABEL = HAS_LOAD ? '负荷' : (HAS_ELEV ? '爬升' : '');
 
   function renderHero() {
     $('#hero-scope').textContent = YEAR + ' 年 · ' + TOT.count + ' 次出发 · ' + TOT.days + ' 天有记录';
@@ -473,13 +478,18 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     const list = ACT.filter(a => a.day >= b.start && a.day <= b.end);
     const s = sum(list);
     $('#summary-period').textContent = iso(b.start).replace(/-/g, '.') + ' — ' + iso(b.end).replace(/-/g, '.');
+    const sideValue = SIDE_KEY === 'load'
+      ? [fmtInt(s.load), '']
+      : SIDE_KEY === 'elev'
+        ? [fmtInt(list.reduce((t, a) => t + (a.elevationGain || 0), 0)), 'm']
+        : null;
     const cells = [
       ['运动次数', fmtInt(s.count), '次'],
       ['累计距离', fmtKm(s.distance), 'km'],
-      ['运动时长', fmtDur(s.duration), ''],
-      ['训练负荷', fmtInt(s.load), ''],
-      ['活跃天数', fmtInt(s.days), '天']
+      ['运动时长', fmtDur(s.duration), '']
     ];
+    if (sideValue) cells.push([SIDE_LABEL, sideValue[0], sideValue[1]]);
+    cells.push(['活跃天数', fmtInt(s.days), '天']);
     $('#summary-stats').innerHTML = cells.map(c =>
       '<div><dt>' + c[0] + '</dt><dd class="num">' + c[1] + (c[2] ? '<small>' + c[2] + '</small>' : '') + '</dd></div>'
     ).join('');
@@ -493,6 +503,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     const name = (a.name || '').trim();
     const link = a.url ? '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer">' : '<span>';
     const linkEnd = a.url ? ' ↗</a>' : '</span>';
+    const sideVal = SIDE_KEY === 'load' ? a.load : SIDE_KEY === 'elev' ? a.elevationGain : null;
+    const sideBlock = SIDE_KEY
+      ? '<div class="card-load"><b class="num">' + (sideVal != null ? fmtInt(sideVal) : '—') + '</b><i>' + SIDE_LABEL + '</i></div>'
+      : '';
     return '<article class="card">' +
       '<div class="card-body">' +
         '<div class="card-top"><span class="sport-dot" aria-hidden="true"></span><span>' + sportLabel(a.sport) + '</span></div>' +
@@ -504,7 +518,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
         '</div>' +
         '<p class="card-day">' + md + ' · ' + dow + ' · ' + link + 'Strava' + linkEnd + '</p>' +
       '</div>' +
-      '<div class="card-load"><b class="num">' + (a.load != null ? fmtInt(a.load) : '—') + '</b><i>负荷</i></div>' +
+      sideBlock +
     '</article>';
   }
 
@@ -552,7 +566,11 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
         '<td class="num">' + fmtKm(a.distanceKm) + '<small>km</small></td>' +
         '<td class="num">' + fmtDur(a.durationSec) + '</td>' +
         '<td class="num">' + fmtKm1(a.speed) + '<small>km/h</small></td>' +
-        '<td class="num">' + (a.load != null ? fmtInt(a.load) : '—') + '</td>';
+        (SIDE_KEY === 'load'
+          ? '<td class="num">' + (a.load != null ? fmtInt(a.load) : '—') + '</td>'
+          : SIDE_KEY === 'elev'
+            ? '<td class="num">' + (a.elevationGain != null ? fmtInt(a.elevationGain) + '<small>m</small>' : '—') + '</td>'
+            : '');
       return '<tr>' + cells + '</tr>';
     }).join('');
     $('#log-more').hidden = list.length <= shown;
@@ -632,7 +650,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     return Array.from({ length: 12 }, (_, i) => {
       const list = YEAR_ACT.filter(a => Number(a.date.slice(5, 7)) === i + 1);
       const s = sum(list);
-      return { month: i + 1, ...s };
+      return { month: i + 1, elev: list.reduce((t, a) => t + (a.elevationGain || 0), 0), ...s };
     });
   }
 
@@ -640,6 +658,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     if (metric === 'duration') return m.duration;
     if (metric === 'count') return m.count;
     if (metric === 'load') return m.load;
+    if (metric === 'elev') return m.elev;
     return m.distance;
   }
 
@@ -657,9 +676,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
         '<span class="bar-fill" style="height:' + h.toFixed(2) + '%"></span></span>' +
         '<span class="bar-label">' + (i + 1) + '</span></div>';
     }).join('');
-    const unit = metric === 'distance' ? 'km' : metric === 'duration' ? '小时' : metric === 'count' ? '次' : '';
+    const unit = metric === 'distance' ? 'km' : metric === 'duration' ? '小时' : metric === 'count' ? '次' : metric === 'elev' ? 'm' : '';
     const show = v => metric === 'duration' ? Math.round(v / 3600) : fmtInt(v);
-    $('#chart-title').textContent = '每月' + (metric === 'distance' ? '距离' : metric === 'duration' ? '时长' : metric === 'count' ? '次数' : '训练负荷');
+    const titleMap = { distance: '距离', duration: '时长', count: '次数', load: '训练负荷', elev: '爬升' };
+    $('#chart-title').textContent = '每月' + (titleMap[metric] || '距离');
     $('#chart-sum').textContent = '峰值 ' + (peak + 1) + ' 月 ' + show(vals[peak]) + ' ' + unit + ' · 月均 ' + show(vals.reduce((a, b) => a + b, 0) / 12) + ' ' + unit;
   }
 
@@ -673,6 +693,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     const dur = best(YEAR_ACT, 'durationSec');
     const fast = YEAR_ACT.filter(a => a.distanceKm >= 10).reduce((b, a) => (!b || a.speed > b.speed ? a : b), null);
     const load = YEAR_ACT.filter(a => a.load != null).reduce((b, a) => (!b || a.load > b.load ? a : b), null);
+    const climb = YEAR_ACT.filter(a => a.elevationGain != null).reduce((b, a) => (!b || a.elevationGain > b.elevationGain ? a : b), null);
 
     const item = (k, v, small, a, extra) => {
       const when = a ? a.date.replace(/-/g, '.') + ' · ' + sportLabel(a.sport) + (extra ? ' · ' + extra : '') : '—';
@@ -686,7 +707,11 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       item('最远的一次', long ? fmtKm(long.distanceKm) : '—', 'km', long),
       item('最久的一次', dur ? fmtDur(dur.durationSec) : '—', '', dur),
       item('最快均速', fast ? fmtKm1(fast.speed) : '—', 'km/h', fast, fast ? fmtKm1(fast.distanceKm) + ' km' : ''),
-      item('单次负荷最高', load ? fmtInt(load.load) : '—', '', load, load ? fmtDurShort(load.durationSec) : '')
+      HAS_LOAD
+        ? item('单次负荷最高', load ? fmtInt(load.load) : '—', '', load, load ? fmtDurShort(load.durationSec) : '')
+        : HAS_ELEV
+          ? item('单次爬升最多', climb ? fmtInt(climb.elevationGain) : '—', 'm', climb, climb ? fmtKm1(climb.distanceKm) + ' km' : '')
+          : item('单次时长最长', dur ? fmtDurShort(dur.durationSec) : '—', '', dur)
     ].join('');
     $('#bests-note').textContent = '基于 ' + YEAR_ACT.length + ' 条记录';
   }
@@ -743,7 +768,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       ['出发', fmtInt(TOT.count) + ' 次'],
       ['时长', fmtDur(TOT.duration)],
       ['活跃', TOT.days + ' 天'],
-      ['负荷', fmtInt(TOT.load)]
+      SIDE_KEY === 'elev'
+        ? ['爬升', fmtInt(YEAR_ACT.reduce((t, a) => t + (a.elevationGain || 0), 0)) + ' m']
+        : ['负荷', fmtInt(TOT.load)]
     ];
     stats.forEach((s, i) => {
       const x = M + i * ((W - M * 2) / 4);
@@ -815,7 +842,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       ['骑行台', 'Cycplus R200', '室内训练主力，Zwift / MyWhoosh 双开。'],
       ['车辆', '公路车 + 骑行台车', '户外长距离与室内训练分开记录。'],
       ['场地', '克拉玛依周边', '日常环线 + 周末长距离（乌尔禾、胡杨河一线）。'],
-      ['数据源', 'Intervals.icu 导出', '距离、时长、负荷；没有爬升与功率字段，所以本页不显示这两项。']
+      ['数据源', 'Strava API', '只同步骑行类活动，距离、时长、均速、爬升；健康类数据一概不取。']
     ];
     $('#gear-list').innerHTML = items.map(i =>
       '<div class="gear-item"><h3>' + i[0] + ' <span>· ' + i[1] + '</span></h3><p>' + i[2] + '</p></div>'
@@ -851,6 +878,19 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     $('#f-sport').innerHTML = '<option value="">全部运动</option>' +
       sports.map(s => '<option value="' + s + '">' + sportLabel(s) + '</option>').join('');
 
+    // 侧栏指标：优先负荷，其次爬升
+    const sideBtn = $('.seg [data-metric="load"]');
+    if (sideBtn) {
+      if (SIDE_KEY === 'elev') { sideBtn.dataset.metric = 'elev'; sideBtn.textContent = '爬升'; }
+      else if (SIDE_KEY === 'load') { sideBtn.textContent = '负荷'; }
+      else { sideBtn.hidden = true; }
+    }
+    const thSide = $('#th-side');
+    if (thSide) {
+      if (SIDE_KEY) thSide.textContent = SIDE_LABEL;
+      else thSide.hidden = true;
+    }
+
     renderHero();
     renderSummary();
     renderLog(true);
@@ -861,7 +901,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     renderGear();
     drawShare();
 
-    $('#foot-left').textContent = '数据来自 Intervals.icu 导出 · 单文件，无后端';
+    $('#foot-left').textContent = '数据来自 Strava · 静态站，无后端';
     $('#foot-right').textContent = '更新于 ' + last.replace(/-/g, '.') + ' · ' + ACT.length + ' 条记录';
     $('#share-hint').textContent = '点上面的按钮保存，或长按图片另存。';
   })();
