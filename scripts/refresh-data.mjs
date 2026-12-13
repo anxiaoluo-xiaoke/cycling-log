@@ -1,46 +1,29 @@
-// 从 Strava API 拉取骑行活动，写回 index.html 里的内嵌数据
-// 注意：Strava API 目前只向订阅会员开放；免费账号请用 scripts/from-strava-csv.mjs
-// 只取骑行类活动，不碰体重、心率区间、健康状况等任何非骑行数据
+// 从 Intervals.icu 拉骑行数据，写回 index.html 里的内嵌数据
+//
+// 边界（重要）：
+//   只调用一个接口：GET /api/v1/athlete/{id}/activities
+//   不调用 /wellness（体重、睡眠、HRV、静息心率等）、不调 /health、不调设备或体测接口
+//   写入页面的字段只有：日期、开始时间、运动类型、名称、距离、时长、爬升、训练负荷、平均功率、Strava 链接
+//   活动类型只保留骑行类
 import fs from 'node:fs';
 
-const CLIENT_ID = process.env.STRAVA_CLIENT_ID;
-const CLIENT_SECRET = process.env.STRAVA_CLIENT_SECRET;
-const REFRESH_TOKEN = process.env.STRAVA_REFRESH_TOKEN;
+const KEY = process.env.INTERVALS_API_KEY;
+const ATHLETE_ENV = (process.env.INTERVALS_ATHLETE_ID || '').trim();
 const TYPES = new Set(['Ride', 'VirtualRide', 'EBikeRide', 'GravelRide', 'MountainBikeRide']);
 const FILE = 'index.html';
+const BASE = 'https://intervals.icu/api/v1';
 
-if (!CLIENT_ID || !CLIENT_SECRET || !REFRESH_TOKEN) {
-  console.log('未配置 STRAVA_CLIENT_ID / STRAVA_CLIENT_SECRET / STRAVA_REFRESH_TOKEN，跳过本次同步。');
-  console.log('（Strava API 需要订阅会员；免费账号用 scripts/from-strava-csv.mjs 走官方导出）');
+if (!KEY) {
+  console.log('未配置 INTERVALS_API_KEY，跳过本次同步。');
   process.exit(0);
 }
 
-async function accessToken() {
-  const body = new URLSearchParams({
-    client_id: CLIENT_ID,
-    client_secret: CLIENT_SECRET,
-    refresh_token: REFRESH_TOKEN,
-    grant_type: 'refresh_token'
-  });
-  const r = await fetch('https://www.strava.com/oauth/token', { method: 'POST', body });
-  if (!r.ok) throw new Error('换 token 失败 ' + r.status + ' ' + (await r.text()).slice(0, 200));
-  const j = await r.json();
-  if (!j.access_token) throw new Error('没有拿到 access_token');
-  return j.access_token;
-}
+const auth = 'Basic ' + Buffer.from('API_KEY:' + KEY).toString('base64');
 
-async function pagedActivities(token, after) {
-  const all = [];
-  for (let page = 1; page <= 30; page++) {
-    const url = 'https://www.strava.com/api/v3/athlete/activities?after=' + after + '&per_page=200&page=' + page;
-    const r = await fetch(url, { headers: { Authorization: 'Bearer ' + token } });
-    if (!r.ok) throw new Error('拉活动失败 ' + r.status + ' ' + (await r.text()).slice(0, 200));
-    const list = await r.json();
-    if (!Array.isArray(list) || list.length === 0) break;
-    all.push(...list);
-    if (list.length < 200) break;
-  }
-  return all;
+async function get(path) {
+  const r = await fetch(BASE + path, { headers: { Authorization: auth, Accept: 'application/json' } });
+  if (!r.ok) throw new Error(path + ' -> ' + r.status + ' ' + (await r.text()).slice(0, 200));
+  return r.json();
 }
 
 const html = fs.readFileSync(FILE, 'utf8');
@@ -54,15 +37,27 @@ let old = { activities: [] };
 try { old = JSON.parse(m[1] || '{"activities":[]}'); } catch {}
 const years = [...new Set((old.activities || []).map(a => String(a.date).slice(0, 4)))].sort();
 const oldestYear = Number(years[0] || new Date().getFullYear());
-const after = Math.floor(new Date(oldestYear + '-01-01T00:00:00Z').getTime() / 1000);
 
-const token = await accessToken();
-const list = await pagedActivities(token, after);
+let athleteId = ATHLETE_ENV;
+if (!athleteId) {
+  const me = await get('/athlete/0');
+  athleteId = me.id || me.athlete_id;
+}
+if (!athleteId) {
+  console.error('拿不到 athlete id，请在 Secrets 里填 INTERVALS_ATHLETE_ID（形如 i12345）');
+  process.exit(1);
+}
 
-const activities = list
+const pd = n => String(n).padStart(2, '0');
+const now = new Date();
+const newest = now.getFullYear() + '-' + pd(now.getMonth() + 1) + '-' + pd(now.getDate());
+const list = await get('/athlete/' + athleteId + '/activities?oldest=' + oldestYear + '-01-01&newest=' + newest);
+
+const activities = (Array.isArray(list) ? list : [])
   .filter(a => TYPES.has(a.type))
   .map(a => {
-    const t = String(a.start_date_local || a.start_date || '').replace(/Z$/, '');
+    const t = String(a.start_date_local || a.start_date || '');
+    const stravaId = a.strava_id || null;
     return {
       date: t.slice(0, 10),
       startTime: t.length >= 19 ? t.slice(11, 19) : '',
@@ -71,9 +66,9 @@ const activities = list
       distanceKm: Math.round(((a.distance || 0) / 1000) * 100) / 100,
       durationSec: Math.round(a.moving_time || 0),
       elevationGain: a.total_elevation_gain ?? null,
-      load: a.suffer_score ?? null,
-      avgPower: a.average_watts ?? null,
-      url: a.id ? 'https://www.strava.com/activities/' + a.id : ''
+      load: a.icu_training_load ?? null,
+      avgPower: a.icu_average_watts ?? null,
+      url: stravaId ? 'https://www.strava.com/activities/' + stravaId : ''
     };
   })
   .filter(a => a.date && (a.distanceKm > 0 || a.durationSec > 0))
@@ -81,7 +76,7 @@ const activities = list
 
 const payload = {
   updated: new Date().toISOString(),
-  source: 'strava',
+  source: 'intervals-icycles',
   count: activities.length,
   activities
 };
