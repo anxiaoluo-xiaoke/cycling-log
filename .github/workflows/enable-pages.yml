@@ -1,0 +1,27 @@
+name: enable-pages
+
+on:
+  push:
+    paths:
+      - '.github/enable-trigger'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  enable:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 尝试启用 Pages（workflow 构建）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "== 当前状态 =="
+          gh api "repos/${{ github.repository }}/pages" || echo "尚未启用"
+          echo "== 尝试创建 =="
+          gh api -X POST "repos/${{ github.repository }}/pages" -f build_type=workflow || echo "创建失败"
+          echo "== 结果 =="
+          gh api "repos/${{ github.repository }}/pages" || echo "仍然未启用"
