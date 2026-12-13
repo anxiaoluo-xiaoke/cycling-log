@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131313">
+<meta name="description" content="小可的运动日志：2026 年的骑行与虚拟骑行记录，趋势、日历、个人最佳与里程碑。">
+<title>小可的运动日志 · 2026</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#131313;--panel:#1c1c1c;--panel-2:#232323;--line:#353535;
+  --text:#f5f5f5;--muted:#b5b5b5;--dim:#7e7e7e;
+  --accent:#fc4c02;--accent-soft:#ff8a4c;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,dl,dd,dt,figure{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== 骨架 ===== */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 90px}
+header.top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(19,19,19,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.top-in{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.mark{display:inline-flex;align-items:flex-end;gap:3px;height:20px}
+.mark i{display:block;width:4px;background:var(--accent);border-radius:2px}
+.mark i:nth-child(1){height:8px;opacity:.55}
+.mark i:nth-child(2){height:14px;opacity:.75}
+.mark i:nth-child(3){height:20px}
+.mark i:nth-child(4){height:11px;opacity:.65}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-en{font-size:11px;letter-spacing:.22em;color:var(--dim);font-weight:600}
+.brand-zh{font-size:14px;font-weight:600;letter-spacing:.01em}
+nav.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav.nav::-webkit-scrollbar{display:none}
+nav.nav a{
+  padding:6px 10px;border-radius:6px;font-size:13.5px;color:var(--muted);white-space:nowrap;
+  transition:color .15s ease,background .15s ease;
+}
+nav.nav a:hover{color:var(--text);background:var(--panel-2)}
+
+/* ===== 抬头 ===== */
+.hero{padding:52px 0 8px}
+.hero h1{font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.01em}
+.hero h1 span{color:var(--dim);font-weight:500;font-size:.62em;letter-spacing:.02em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.hero-meta a{color:var(--accent-soft);border-bottom:1px solid rgba(252,76,2,.35)}
+.hero-line{margin-top:18px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.hero-line b{color:var(--text);font-weight:700}
+
+/* ===== 概览卡 ===== */
+.summary{margin-top:30px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.summary-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{padding:5px 11px;font-size:12.5px;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.summary-period{font-size:12.5px;color:var(--dim)}
+.summary-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.summary-stats>div{padding:16px 18px;border-right:1px solid var(--line);border-top:1px solid transparent}
+.summary-stats>div:last-child{border-right:0}
+.summary-stats dt{font-size:11.5px;color:var(--dim);letter-spacing:.06em}
+.summary-stats dd{margin-top:6px;font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.02em}
+.summary-stats dd small{font-size:12px;font-weight:500;color:var(--dim);margin-left:3px;letter-spacing:0}
+
+/* ===== 区块头 ===== */
+.section{margin-top:58px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.section-head h2{font-size:17px;font-weight:600;letter-spacing:.01em;display:flex;align-items:baseline;gap:10px}
+.section-number{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em}
+.section-note{font-size:12.5px;color:var(--dim)}
+
+/* ===== 活动卡 ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:18px}
+.card{
+  display:grid;grid-template-columns:1fr auto;gap:0;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel);
+  transition:border-color .16s ease,transform .16s ease;
+}
+.card:hover{border-color:#4a4a4a}
+.card-body{padding:14px 16px 15px;min-width:0}
+.card-top{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.sport-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.card-name{margin-top:2px;font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-dist{margin-top:8px;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.card-dist small{font-size:13px;font-weight:500;color:var(--dim);margin-left:4px;letter-spacing:0}
+.card-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.card-meta span{white-space:nowrap}
+.card-meta small{color:var(--dim);margin-left:2px}
+.card-day{margin-top:8px;font-size:12px;color:var(--dim)}
+.card-load{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0 16px;border-left:1px solid var(--line);min-width:86px;white-space:nowrap;
+}
+.card-load b{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.card-load i{font-style:normal;font-size:10.5px;color:var(--dim);margin-top:3px;white-space:nowrap;letter-spacing:.02em}
+
+/* ===== 历史表 ===== */
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+.field input,.field select{
+  padding:7px 9px;font:inherit;font-size:13px;color:var(--text);
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;
+}
+.field input[type="date"]{color-scheme:dark}
+.filters-actions{display:flex;gap:8px;align-items:flex-end}
+.btn{padding:7px 14px;font-size:13px;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
+.btn:hover{border-color:#4a4a4a;color:var(--text)}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-solid:hover{background:#e94500;border-color:#e94500;color:#fff}
+.table-wrap{margin-top:16px;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.log{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+table.log th{
+  text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.06em;color:var(--dim);
+  padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel);white-space:nowrap;
+}
+table.log td{padding:10px 14px;border-bottom:1px solid rgba(53,53,53,.55);white-space:nowrap;color:var(--text)}
+table.log tr:last-child td{border-bottom:0}
+table.log tbody tr:hover td{background:rgba(255,255,255,.025)}
+table.log td small{color:var(--dim);margin-left:2px;font-size:11.5px}
+table.log td.date small{display:block;color:var(--dim);font-size:11px}
+table.log a{color:var(--text)}
+table.log a:hover{color:var(--accent-soft)}
+.more-row{display:flex;justify-content:center;padding:14px}
+
+/* ===== 地图 / 日历 ===== */
+.calendar{margin-top:20px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:18px 18px 14px;overflow-x:auto}
+.cal-months{display:grid;grid-auto-flow:column;gap:0;font-size:10.5px;color:var(--dim);margin-bottom:6px;min-width:760px}
+.cal-months span{white-space:nowrap;overflow:hidden}
+.cal-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;min-width:760px}
+.cal-grid i{display:block;aspect-ratio:1/1;border-radius:2px;background:#232323}
+.cal-grid i.l1{background:rgba(252,76,2,.22)}
+.cal-grid i.l2{background:rgba(252,76,2,.42)}
+.cal-grid i.l3{background:rgba(252,76,2,.68)}
+.cal-grid i.l4{background:var(--accent)}
+.cal-legend{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:11.5px;color:var(--dim);flex-wrap:wrap}
+.cal-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+
+/* ===== 趋势 ===== */
+.chart{margin-top:20px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:18px}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.chart-title{font-size:13px;color:var(--muted)}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end;height:210px;padding-top:20px}
+.bar-col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:6px;position:relative}
+.bar-track{flex:1;display:flex;align-items:flex-end}
+.bar-fill{width:100%;background:#3a3a3a;border-radius:3px 3px 0 0;min-height:3px;transition:background .16s ease}
+.bar-col.is-peak .bar-fill,.bar-col:hover .bar-fill{background:var(--accent)}
+.bar-val{position:absolute;left:0;right:0;text-align:center;font-size:10px;color:var(--dim)}
+.bar-label{font-size:11px;color:var(--dim);text-align:center}
+
+/* ===== 最佳 / 里程碑 / 装备 ===== */
+.bests{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.best{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px}
+.best-k{font-size:12px;color:var(--dim);letter-spacing:.04em}
+.best-v{margin-top:8px;font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.best-v small{font-size:13px;font-weight:500;color:var(--dim);margin-left:3px;letter-spacing:0}
+.best-m{margin-top:8px;font-size:12px;color:var(--muted)}
+.best-m a{color:var(--accent-soft)}
+.miles{display:flex;flex-direction:column;margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.mile{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:13px 18px;border-top:1px solid rgba(53,53,53,.6)}
+.mile:first-child{border-top:0}
+.mile-k{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.mile-n{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mile-d{font-size:12px;color:var(--dim);white-space:nowrap}
+.gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.gear-item{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px}
+.gear-item h3{font-size:13.5px;font-weight:600}
+.gear-item p{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.65}
+.gear-item span{color:var(--dim)}
+
+/* ===== 分享 ===== */
+.share{margin-top:20px;display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.share-canvas{width:min(100%,340px);border:1px solid var(--line);border-radius:10px;display:block;height:auto;background:#111}
+.share-side{flex:1 1 240px;display:flex;flex-direction:column;gap:12px}
+.share-side p{font-size:13px;color:var(--muted);line-height:1.7}
+
+.swipe{display:none;margin-top:12px;font-size:11.5px;color:var(--dim)}
+
+/* ===== 页脚 ===== */
+footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+
+@media (max-width:760px){
+  .wrap{padding:0 16px 70px}
+  .top-in{padding:10px 16px;gap:12px}
+  nav.nav{width:100%;margin-left:0;gap:0}
+  nav.nav a{padding:6px 8px;font-size:13px}
+  .hero{padding:34px 0 4px}
+  .section{margin-top:44px}
+  .cards{grid-template-columns:1fr}
+  .summary-stats{grid-template-columns:repeat(2,1fr)}
+  .summary-stats>div{border-top:1px solid var(--line);border-right:1px solid var(--line);padding:14px 16px}
+  .summary-stats>div:nth-child(1),.summary-stats>div:nth-child(2){border-top:0}
+  .summary-stats>div:nth-child(2n){border-right:0}
+  .summary-stats>div:last-child{grid-column:1/-1;border-right:0}
+  .bars{height:160px;gap:4px}
+  .bar-val{display:none}
+  .mile{grid-template-columns:1fr auto;row-gap:4px}
+  .mile-n{grid-column:1/-1}
+  .calendar{padding:14px 12px 12px}
+  .swipe{display:block}
+  .section-head .seg{width:100%;overflow-x:auto;white-space:nowrap}
+  .section-head .seg button{flex:1 0 auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><span class="brand-en">XIAOKE.LOG</span><span class="brand-zh">小可的运动日志</span></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#recent">记录</a>
+      <a href="#history">历史</a>
+      <a href="#calendar">日历</a>
+      <a href="#trends">趋势</a>
+      <a href="#bests">最佳</a>
+      <a href="#milestones">里程碑</a>
+      <a href="#share">分享</a>
+      <a href="#gear">装备</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <h1 id="hero-title">小可 <span>@克拉玛依</span></h1>
+    <div class="hero-meta">
+      <span id="hero-scope"></span>
+      <a id="hero-strava" href="https://www.strava.com/athlete/training" target="_blank" rel="noopener noreferrer">在 Strava 查看 ↗</a>
+    </div>
+    <p class="hero-line" id="hero-line"></p>
+  </section>
+
+  <section class="summary" aria-label="近期运动摘要">
+    <div class="summary-bar">
+      <div class="seg" role="group" aria-label="切换统计范围">
+        <button type="button" data-range="rolling" aria-pressed="true">最近 7 天</button>
+        <button type="button" data-range="week" aria-pressed="false">本周</button>
+      </div>
+      <span class="summary-period" id="summary-period"></span>
+    </div>
+    <dl class="summary-stats" id="summary-stats"></dl>
+  </section>
+
+  <section class="section" id="recent">
+    <div class="section-head">
+      <h2><span class="section-number">01</span><span id="recent-title">最近一周</span></h2>
+      <span class="section-note" id="recent-note"></span>
+    </div>
+    <div class="cards" id="recent-cards"></div>
+  </section>
+
+  <section class="section" id="history">
+    <div class="section-head">
+      <h2><span class="section-number">02</span><span>全部历史记录</span></h2>
+      <span class="section-note" id="history-total"></span>
+    </div>
+    <div class="filters">
+      <div class="field"><label for="f-start">开始日期</label><input type="date" id="f-start"></div>
+      <div class="field"><label for="f-end">结束日期</label><input type="date" id="f-end"></div>
+      <div class="field"><label for="f-sport">运动类型</label><select id="f-sport"><option value="">全部运动</option></select></div>
+      <div class="field"><label for="f-sort">排序</label><select id="f-sort">
+        <option value="date-desc">日期：最新在前</option>
+        <option value="date-asc">日期：最早在前</option>
+        <option value="distance-desc">距离：从长到短</option>
+        <option value="distance-asc">距离：从短到长</option>
+        <option value="duration-desc">时长：从长到短</option>
+        <option value="load-desc">负荷：从高到低</option>
+      </select></div>
+      <div class="filters-actions"><button class="btn btn-solid" type="button" id="f-apply">应用筛选</button><button class="btn" type="button" id="f-reset">重置</button></div>
+    </div>
+    <p class="swipe">← 表格可左右滑动查看时长、均速、负荷</p>
+    <div class="table-wrap">
+      <table class="log">
+        <thead><tr>
+          <th scope="col">日期</th><th scope="col">运动</th><th scope="col">距离</th>
+          <th scope="col">时长</th><th scope="col">均速</th><th scope="col">负荷</th>
+        </tr></thead>
+        <tbody id="log-body"></tbody>
+      </table>
+    </div>
+    <div class="more-row"><button class="btn" type="button" id="log-more">加载更多</button></div>
+  </section>
+
+  <section class="section" id="calendar">
+    <div class="section-head">
+      <h2><span class="section-number">03</span><span>这一年的日历</span></h2>
+      <span class="section-note" id="cal-note"></span>
+    </div>
+    <div class="calendar">
+      <div class="cal-months" id="cal-months"></div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-legend">
+        <span>少</span><i style="background:#232323"></i><i style="background:rgba(252,76,2,.22)"></i><i style="background:rgba(252,76,2,.42)"></i><i style="background:rgba(252,76,2,.68)"></i><i style="background:var(--accent)"></i><span>多</span>
+        <span style="margin-left:auto">单位：单日总距离</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="trends">
+    <div class="section-head">
+      <h2><span class="section-number">04</span><span>十二个月的趋势</span></h2>
+      <div class="seg" role="group" aria-label="切换趋势指标">
+        <button type="button" data-metric="distance" aria-pressed="true">距离</button>
+        <button type="button" data-metric="duration" aria-pressed="false">时长</button>
+        <button type="button" data-metric="count" aria-pressed="false">次数</button>
+        <button type="button" data-metric="load" aria-pressed="false">负荷</button>
+      </div>
+    </div>
+    <div class="chart">
+      <div class="chart-head"><span class="chart-title" id="chart-title"></span><span class="chart-title" id="chart-sum"></span></div>
+      <div class="bars" id="bars"></div>
+    </div>
+  </section>
+
+  <section class="section" id="bests">
+    <div class="section-head">
+      <h2><span class="section-number">05</span><span>个人最佳</span></h2>
+      <span class="section-note" id="bests-note"></span>
+    </div>
+    <div class="bests" id="bests-list"></div>
+  </section>
+
+  <section class="section" id="milestones">
+    <div class="section-head">
+      <h2><span class="section-number">06</span><span>累计里程碑</span></h2>
+      <span class="section-note">每跨过一档累计距离，记一次</span>
+    </div>
+    <div class="miles" id="miles"></div>
+  </section>
+
+  <section class="section" id="share">
+    <div class="section-head">
+      <h2><span class="section-number">07</span><span>分享卡片</span></h2>
+      <span class="section-note">1080 × 1440 PNG</span>
+    </div>
+    <div class="share">
+      <canvas class="share-canvas" id="share-canvas" width="1080" height="1440"></canvas>
+      <div class="share-side">
+        <p>把这一年的总量、月度和纪录，画成一张可以直接发出去的图。数据全部在本机计算，不上传。</p>
+        <div><button class="btn btn-solid" type="button" id="share-save">保存图片</button></div>
+        <p style="color:var(--dim);font-size:12px" id="share-hint"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gear">
+    <div class="section-head">
+      <h2><span class="section-number">08</span><span>装备与场地</span></h2>
+      <span class="section-note">手写配置，随时改</span>
+    </div>
+    <div class="gear" id="gear-list"></div>
+  </section>
+
+  <footer>
+    <span id="foot-left"></span>
+    <span id="foot-right"></span>
+  </footer>
+</main>
+
+<script type="application/json" id="log-data">{"version":1,"owner":"","activities":[{"date":"2026-12-12","startTime":"13:25:18","sport":"VirtualRide","name":"Zwift - Libby Hill After Party in Richmond","distanceKm":121.981,"durationSec":14381,"elevationGain":null,"load":181,"avgPower":null,"url":"https://www.strava.com/activities/21316780758"},{"date":"2026-12-10","startTime":"21:47:28","sport":"VirtualRide","name":"Zwift - 2x(2x12min)threshold fun","distanceKm":28.7789,"durationSec":3682,"elevationGain":null,"load":59,"avgPower":null,"url":"https://www.strava.com/activities/21297946407"},{"date":"2026-12-08","startTime":"22:12:29","sport":"VirtualRide","name":"MyWhoosh - 2*12Min Threshold training","distanceKm":25.3774,"durationSec":3605,"elevationGain":null,"load":56,"avgPower":null,"url":"https://www.strava.com/activities/21274373855"},{"date":"2026-12-05","startTime":"12:38:47","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":126.816,"durationSec":14419,"elevationGain":null,"load":186,"avgPower":null,"url":"https://www.strava.com/activities/21234209357"},{"date":"2026-12-01","startTime":"21:40:54","sport":"VirtualRide","name":"Zwift - 2x(2x12min)threshold fun","distanceKm":31.8322,"durationSec":3801,"elevationGain":null,"load":63,"avgPower":null,"url":"https://www.strava.com/activities/21189782293"},{"date":"2026-11-29","startTime":"14:47:22","sport":"VirtualRide","name":"Zwift - Ring Leader in Watopia","distanceKm":101.29,"durationSec":11705,"elevationGain":null,"load":135,"avgPower":null,"url":"https://www.strava.com/activities/21163248734"},{"date":"2026-11-26","startTime":"21:54:00","sport":"VirtualRide","name":"Zwift - 2x(2x12min)threshold fun","distanceKm":36.1211,"durationSec":3799,"elevationGain":null,"load":61,"avgPower":null,"url":"https://www.strava.com/activities/21132404690"},{"date":"2026-11-22","startTime":"12:33:48","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":152.567,"durationSec":18033,"elevationGain":null,"load":194,"avgPower":null,"url":"https://www.strava.com/activities/21080433102"},{"date":"2026-11-20","startTime":"20:30:49","sport":"VirtualRide","name":"Zwift - Cirque du Suffer in Paris","distanceKm":11.0701,"durationSec":1475,"elevationGain":null,"load":13,"avgPower":null,"url":"https://www.strava.com/activities/21058180127"},{"date":"2026-11-18","startTime":"21:48:19","sport":"VirtualRide","name":"Zwift - What Goes Up, Must Come Down","distanceKm":35.5243,"durationSec":4224,"elevationGain":null,"load":78,"avgPower":null,"url":"https://www.strava.com/activities/21035317067"},{"date":"2026-11-16","startTime":"20:42:44","sport":"VirtualRide","name":"Zwift - Toefield Tornado in New York","distanceKm":21.1468,"durationSec":2715,"elevationGain":null,"load":29,"avgPower":null,"url":"https://www.strava.com/activities/21008661331"},{"date":"2026-11-14","startTime":"14:06:42","sport":"VirtualRide","name":"Zwift - The Watopia 150! in Watopia","distanceKm":123.945,"durationSec":14418,"elevationGain":null,"load":153,"avgPower":null,"url":"https://www.strava.com/activities/20981557856"},{"date":"2026-11-12","startTime":"20:54:57","sport":"VirtualRide","name":"Zwift - Libby Hill After Party in Richmond","distanceKm":60.0765,"durationSec":7494,"elevationGain":null,"load":87,"avgPower":null,"url":"https://www.strava.com/activities/20960774727"},{"date":"2026-11-10","startTime":"22:07:07","sport":"VirtualRide","name":"Zwift - 4x4min VO2max","distanceKm":29.2523,"durationSec":3653,"elevationGain":null,"load":70,"avgPower":null,"url":"https://www.strava.com/activities/20934237747"},{"date":"2026-11-07","startTime":"12:47:51","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":126.777,"durationSec":14498,"elevationGain":null,"load":165,"avgPower":null,"url":"https://www.strava.com/activities/20891373430"},{"date":"2026-11-05","startTime":"21:17:01","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":61.5495,"durationSec":7231,"elevationGain":null,"load":77,"avgPower":null,"url":"https://www.strava.com/activities/20871131462"},{"date":"2026-11-03","startTime":"20:51:57","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":65.5905,"durationSec":7271,"elevationGain":null,"load":99,"avgPower":null,"url":"https://www.strava.com/activities/20843622763"},{"date":"2026-11-01","startTime":"16:55:59","sport":"VirtualRide","name":"Zwift - Pacer Group Ride with Coco","distanceKm":37.2411,"durationSec":3533,"elevationGain":null,"load":79,"avgPower":null,"url":"https://www.strava.com/activities/20813980067"},{"date":"2026-10-31","startTime":"14:55:40","sport":"VirtualRide","name":"Zwift - The Watopia 150! in Watopia","distanceKm":157.245,"durationSec":18036,"elevationGain":null,"load":197,"avgPower":null,"url":"https://www.strava.com/activities/20802938808"},{"date":"2026-10-28","startTime":"21:25:41","sport":"VirtualRide","name":"Zwift - The Watopia 150! in Watopia","distanceKm":62.7763,"durationSec":7320,"elevationGain":null,"load":83,"avgPower":null,"url":"https://www.strava.com/activities/20766403099"},{"date":"2026-10-26","startTime":"21:10:28","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":46.9135,"durationSec":5440,"elevationGain":null,"load":56,"avgPower":null,"url":"https://www.strava.com/activities/20738126529"},{"date":"2026-10-24","startTime":"12:41:29","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":127.334,"durationSec":14365,"elevationGain":null,"load":171,"avgPower":null,"url":"https://www.strava.com/activities/20709812260"},{"date":"2026-10-22","startTime":"21:32:53","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":47.5638,"durationSec":5403,"elevationGain":null,"load":56,"avgPower":null,"url":"https://www.strava.com/activities/20689067768"},{"date":"2026-10-20","startTime":"21:06:43","sport":"VirtualRide","name":"Zwift - 4x4min VO2max","distanceKm":33.0065,"durationSec":3624,"elevationGain":null,"load":70,"avgPower":null,"url":"https://www.strava.com/activities/20661336578"},{"date":"2026-10-18","startTime":"16:07:48","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":50.1316,"durationSec":5610,"elevationGain":null,"load":61,"avgPower":null,"url":"https://www.strava.com/activities/20631787249"},{"date":"2026-10-17","startTime":"15:08:00","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":100.112,"durationSec":11325,"elevationGain":null,"load":135,"avgPower":null,"url":"https://www.strava.com/activities/20619089932"},{"date":"2026-10-14","startTime":"15:18:32","sport":"VirtualRide","name":"Zwift - Watopia","distanceKm":30.6294,"durationSec":3612,"elevationGain":null,"load":40,"avgPower":null,"url":"https://www.strava.com/activities/20578417666"},{"date":"2026-10-13","startTime":"21:52:57","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":31.615,"durationSec":3616,"elevationGain":null,"load":42,"avgPower":null,"url":"https://www.strava.com/activities/20568749397"},{"date":"2026-10-12","startTime":"17:16:35","sport":"VirtualRide","name":"Zwift - Short VO2 Intervals","distanceKm":32.4017,"durationSec":3619,"elevationGain":null,"load":61,"avgPower":null,"url":"https://www.strava.com/activities/20551660510"},{"date":"2026-10-09","startTime":"22:18:13","sport":"VirtualRide","name":"Zwift - Aerobic Builds","distanceKm":18.1526,"durationSec":2082,"elevationGain":null,"load":28,"avgPower":null,"url":"https://www.strava.com/activities/20516267506"},{"date":"2026-10-07","startTime":"15:45:50","sport":"VirtualRide","name":"Zwift - Vo2 Max 3min & 2min","distanceKm":40.5556,"durationSec":4492,"elevationGain":null,"load":87,"avgPower":null,"url":"https://www.strava.com/activities/20485695809"},{"date":"2026-10-06","startTime":"14:10:52","sport":"VirtualRide","name":"Zwift - LSD","distanceKm":84.014,"durationSec":9707,"elevationGain":null,"load":130,"avgPower":null,"url":"https://www.strava.com/activities/20470930652"},{"date":"2026-10-04","startTime":"12:38:02","sport":"VirtualRide","name":"Zwift - LSD","distanceKm":100.1,"durationSec":11453,"elevationGain":null,"load":152,"avgPower":null,"url":"https://www.strava.com/activities/20442752871"},{"date":"2026-10-01","startTime":"13:39:02","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":45.8702,"durationSec":5452,"elevationGain":null,"load":65,"avgPower":null,"url":"https://www.strava.com/activities/20402961577"},{"date":"2026-09-27","startTime":"07:07:09","sport":"Ride","name":"胡杨河","distanceKm":210.011,"durationSec":24491,"elevationGain":null,"load":314,"avgPower":null,"url":"https://www.strava.com/activities/20350636138"},{"date":"2026-09-24","startTime":"20:18:24","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":31.6718,"durationSec":3599,"elevationGain":null,"load":45,"avgPower":null,"url":"https://www.strava.com/activities/20310581481"},{"date":"2026-09-23","startTime":"21:12:47","sport":"VirtualRide","name":"Zwift - Short Capacity Pyramid","distanceKm":30.2273,"durationSec":3849,"elevationGain":null,"load":75,"avgPower":null,"url":"https://www.strava.com/activities/20297014946"},{"date":"2026-09-21","startTime":"22:35:18","sport":"VirtualRide","name":"Zwift - Aerobic Foundation Marathon","distanceKm":22.1978,"durationSec":2546,"elevationGain":null,"load":32,"avgPower":null,"url":"https://www.strava.com/activities/20268670783"},{"date":"2026-09-19","startTime":"08:09:09","sport":"Ride","name":"晨间骑行","distanceKm":110.013,"durationSec":13164,"elevationGain":null,"load":202,"avgPower":null,"url":"https://www.strava.com/activities/20237344237"},{"date":"2026-09-18","startTime":"14:34:17","sport":"Ride","name":"单位比赛🏅","distanceKm":31.1394,"durationSec":3302,"elevationGain":null,"load":91,"avgPower":null,"url":"https://www.strava.com/activities/20224762968"},{"date":"2026-09-15","startTime":"21:26:50","sport":"VirtualRide","name":"Zwift - Base Builder","distanceKm":32.0581,"durationSec":3626,"elevationGain":null,"load":46,"avgPower":null,"url":"https://www.strava.com/activities/20185759789"},{"date":"2026-09-13","startTime":"07:06:49","sport":"Ride","name":"晨间骑行","distanceKm":105.262,"durationSec":12609,"elevationGain":null,"load":201,"avgPower":null,"url":"https://www.strava.com/activities/20156384748"},{"date":"2026-09-12","startTime":"08:22:19","sport":"Ride","name":"晨间骑行","distanceKm":62.3838,"durationSec":7208,"elevationGain":null,"load":183,"avgPower":null,"url":"https://www.strava.com/activities/20138213519"},{"date":"2026-09-10","startTime":"21:59:45","sport":"VirtualRide","name":"Zwift - Aerobic Builds","distanceKm":40.9073,"durationSec":5453,"elevationGain":null,"load":81,"avgPower":null,"url":"https://www.strava.com/activities/20118131111"},{"date":"2026-09-08","startTime":"22:19:36","sport":"VirtualRide","name":"Zwift - Sweet Spot Anchor","distanceKm":40.2763,"durationSec":4217,"elevationGain":null,"load":78,"avgPower":null,"url":"https://www.strava.com/activities/20089553567"},{"date":"2026-09-05","startTime":"06:08:09","sport":"Ride","name":"一二八团","distanceKm":215.008,"durationSec":24882,"elevationGain":null,"load":391,"avgPower":null,"url":"https://www.strava.com/activities/20044805211"},{"date":"2026-09-03","startTime":"20:39:33","sport":"VirtualRide","name":"Zwift - The Kitchen Sink","distanceKm":31.4476,"durationSec":3592,"elevationGain":null,"load":56,"avgPower":null,"url":"https://www.strava.com/activities/20020169484"},{"date":"2026-09-02","startTime":"19:42:38","sport":"VirtualRide","name":"Zwift - Vo2 Max 3min & 2min","distanceKm":41.3032,"durationSec":4464,"elevationGain":null,"load":88,"avgPower":null,"url":"https://www.strava.com/activities/20005073953"},{"date":"2026-08-31","startTime":"18:19:50","sport":"VirtualRide","name":"Zwift - Rolling Hills #1","distanceKm":31.23,"durationSec":3396,"elevationGain":null,"load":49,"avgPower":null,"url":"https://www.strava.com/activities/19974322886"},{"date":"2026-08-30","startTime":"20:11:33","sport":"VirtualRide","name":"Zwift - Easy Hour","distanceKm":11.468,"durationSec":1394,"elevationGain":null,"load":11,"avgPower":null,"url":"https://www.strava.com/activities/19962715381"},{"date":"2026-08-29","startTime":"15:35:33","sport":"VirtualRide","name":"Zwift - LSD","distanceKm":100.163,"durationSec":11173,"elevationGain":null,"load":146,"avgPower":null,"url":"https://www.strava.com/activities/19947503467"},{"date":"2026-08-28","startTime":"20:23:24","sport":"VirtualRide","name":"Zwift - Endurance #2","distanceKm":33.3472,"durationSec":3769,"elevationGain":null,"load":53,"avgPower":null,"url":"https://www.strava.com/activities/19935996806"},{"date":"2026-08-27","startTime":"20:03:32","sport":"VirtualRide","name":"Zwift - Intensive Aerobic x 4","distanceKm":49.3353,"durationSec":5236,"elevationGain":null,"load":99,"avgPower":null,"url":"https://www.strava.com/activities/19922657544"},{"date":"2026-08-25","startTime":"18:14:53","sport":"VirtualRide","name":"Zwift - Zwift Academy Tri: Bike Workout 3 | VO2max Short Intervals","distanceKm":34.1691,"durationSec":3633,"elevationGain":null,"load":68,"avgPower":null,"url":"https://www.strava.com/activities/19891182131"},{"date":"2026-08-24","startTime":"20:58:57","sport":"VirtualRide","name":"Zwift - Easy Hour","distanceKm":26.5496,"durationSec":3628,"elevationGain":null,"load":29,"avgPower":null,"url":"https://www.strava.com/activities/19878447162"},{"date":"2026-08-22","startTime":"05:14:25","sport":"Ride","name":"晨间骑行","distanceKm":160.093,"durationSec":18465,"elevationGain":null,"load":358,"avgPower":null,"url":"https://www.strava.com/activities/19853107742"},{"date":"2026-08-19","startTime":"18:46:55","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":54.7185,"durationSec":5885,"elevationGain":null,"load":72,"avgPower":null,"url":"https://www.strava.com/activities/19808223778"},{"date":"2026-08-18","startTime":"21:30:11","sport":"VirtualRide","name":"Zwift - Long Tempo","distanceKm":32.6173,"durationSec":3612,"elevationGain":null,"load":64,"avgPower":null,"url":"https://www.strava.com/activities/19794840884"},{"date":"2026-08-17","startTime":"21:47:39","sport":"VirtualRide","name":"Zwift - La Boucle in Paris","distanceKm":16.4563,"durationSec":2458,"elevationGain":null,"load":21,"avgPower":null,"url":"https://www.strava.com/activities/19780177183"},{"date":"2026-08-16","startTime":"17:13:55","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":53.1499,"durationSec":6024,"elevationGain":null,"load":77,"avgPower":null,"url":"https://www.strava.com/activities/19764556868"},{"date":"2026-08-15","startTime":"16:25:32","sport":"VirtualRide","name":"Zwift - LSD","distanceKm":76.1195,"durationSec":9038,"elevationGain":null,"load":123,"avgPower":null,"url":"https://www.strava.com/activities/19750704216"},{"date":"2026-08-13","startTime":"12:26:02","sport":"Ride","name":"午间骑行","distanceKm":16.2532,"durationSec":2259,"elevationGain":null,"load":29,"avgPower":null,"url":"https://www.strava.com/activities/19722792652"},{"date":"2026-08-13","startTime":"08:12:34","sport":"Ride","name":"赛里木湖","distanceKm":88.4813,"durationSec":11945,"elevationGain":null,"load":171,"avgPower":null,"url":"https://www.strava.com/activities/19722792970"},{"date":"2026-08-10","startTime":"15:34:27","sport":"Ride","name":"午后骑行","distanceKm":50.6233,"durationSec":6315,"elevationGain":null,"load":95,"avgPower":null,"url":"https://www.strava.com/activities/19722792249"},{"date":"2026-08-08","startTime":"13:14:00","sport":"Ride","name":"午后骑行","distanceKm":66.8581,"durationSec":9307,"elevationGain":null,"load":86,"avgPower":null,"url":"https://www.strava.com/activities/19722792350"},{"date":"2026-08-06","startTime":"18:59:43","sport":"Ride","name":"傍晚骑行","distanceKm":32.2348,"durationSec":3920,"elevationGain":null,"load":83,"avgPower":null,"url":"https://www.strava.com/activities/19627867155"},{"date":"2026-08-03","startTime":"18:43:08","sport":"Ride","name":"傍晚骑行","distanceKm":57.9726,"durationSec":7167,"elevationGain":null,"load":151,"avgPower":null,"url":"https://www.strava.com/activities/19584580101"},{"date":"2026-08-02","startTime":"12:19:01","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":100.126,"durationSec":11462,"elevationGain":null,"load":141,"avgPower":null,"url":"https://www.strava.com/activities/19565278107"},{"date":"2026-07-31","startTime":"19:33:44","sport":"Ride","name":"傍晚骑行","distanceKm":28.0531,"durationSec":3392,"elevationGain":null,"load":68,"avgPower":null,"url":"https://www.strava.com/activities/19543408521"},{"date":"2026-07-30","startTime":"18:53:06","sport":"Ride","name":"傍晚骑行","distanceKm":57.3643,"durationSec":7028,"elevationGain":null,"load":96,"avgPower":null,"url":"https://www.strava.com/activities/19530831894"},{"date":"2026-07-29","startTime":"22:17:23","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":13.1139,"durationSec":1503,"elevationGain":null,"load":17,"avgPower":null,"url":"https://www.strava.com/activities/19515919662"},{"date":"2026-07-29","startTime":"21:40:55","sport":"VirtualRide","name":"Zwift - Ven-Top in France","distanceKm":6.904,"durationSec":2028,"elevationGain":null,"load":32,"avgPower":null,"url":"https://www.strava.com/activities/19515598147"},{"date":"2026-07-26","startTime":"15:04:58","sport":"Ride","name":"午后骑行","distanceKm":31.0118,"durationSec":4908,"elevationGain":null,"load":25,"avgPower":null,"url":"https://www.strava.com/activities/19497977712"},{"date":"2026-07-25","startTime":"05:10:35","sport":"Ride","name":"晨间骑行","distanceKm":102.159,"durationSec":14235,"elevationGain":null,"load":247,"avgPower":null,"url":"https://www.strava.com/activities/19453673655"},{"date":"2026-07-22","startTime":"20:44:10","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":54.543,"durationSec":5835,"elevationGain":null,"load":74,"avgPower":null,"url":"https://www.strava.com/activities/19418530712"},{"date":"2026-07-21","startTime":"20:57:36","sport":"VirtualRide","name":"Zwift - Oh Hill No in Watopia","distanceKm":23.4883,"durationSec":4054,"elevationGain":null,"load":80,"avgPower":null,"url":"https://www.strava.com/activities/19403645738"},{"date":"2026-07-19","startTime":"21:35:01","sport":"VirtualRide","name":"Zwift - Tempo","distanceKm":33.3536,"durationSec":3612,"elevationGain":null,"load":41,"avgPower":null,"url":"https://www.strava.com/activities/19377731317"},{"date":"2026-07-18","startTime":"19:46:06","sport":"VirtualRide","name":"Zwift - Pacer Group Ride with Coco","distanceKm":66.6532,"durationSec":6475,"elevationGain":null,"load":98,"avgPower":null,"url":"https://www.strava.com/activities/19363238110"},{"date":"2026-07-18","startTime":"16:31:53","sport":"VirtualRide","name":"Zwift","distanceKm":16.4092,"durationSec":1902,"elevationGain":null,"load":21,"avgPower":null,"url":"https://www.strava.com/activities/19359596001"},{"date":"2026-07-15","startTime":"21:05:49","sport":"VirtualRide","name":"Zwift - Three Little Sisters in Watopia","distanceKm":38.0715,"durationSec":4746,"elevationGain":null,"load":80,"avgPower":null,"url":"https://www.strava.com/activities/19324035291"},{"date":"2026-07-14","startTime":"20:05:33","sport":"VirtualRide","name":"Zwift - Road to Sky in Watopia","distanceKm":31.4487,"durationSec":6971,"elevationGain":null,"load":118,"avgPower":null,"url":"https://www.strava.com/activities/19309808827"},{"date":"2026-07-11","startTime":"18:16:47","sport":"VirtualRide","name":"Zwift - Aspire","distanceKm":65.2364,"durationSec":7195,"elevationGain":null,"load":99,"avgPower":null,"url":"https://www.strava.com/activities/19268253442"},{"date":"2026-07-09","startTime":"21:20:12","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":50.6169,"durationSec":5654,"elevationGain":null,"load":56,"avgPower":null,"url":"https://www.strava.com/activities/19243837877"},{"date":"2026-07-07","startTime":"19:23:45","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":34.7171,"durationSec":3986,"elevationGain":null,"load":44,"avgPower":null,"url":"https://www.strava.com/activities/19213985655"},{"date":"2026-07-06","startTime":"08:22:54","sport":"Ride","name":"晨间骑行","distanceKm":100.001,"durationSec":11713,"elevationGain":null,"load":170,"avgPower":null,"url":"https://www.strava.com/activities/19198069044"},{"date":"2026-07-02","startTime":"18:11:16","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":22.0578,"durationSec":2616,"elevationGain":null,"load":28,"avgPower":null,"url":"https://www.strava.com/activities/19148640879"},{"date":"2026-07-01","startTime":"22:08:12","sport":"VirtualRide","name":"Zwift - Norseman workout: Imingfjell","distanceKm":41.6347,"durationSec":4527,"elevationGain":null,"load":82,"avgPower":null,"url":"https://www.strava.com/activities/19138753377"},{"date":"2026-06-29","startTime":"19:01:31","sport":"Ride","name":"傍晚骑行","distanceKm":51.2244,"durationSec":6117,"elevationGain":null,"load":94,"avgPower":null,"url":"https://www.strava.com/activities/19118138124"},{"date":"2026-06-28","startTime":"08:01:32","sport":"Ride","name":"晨间骑行","distanceKm":4.2597,"durationSec":967,"elevationGain":null,"load":19,"avgPower":null,"url":"https://www.strava.com/activities/19118137793"},{"date":"2026-06-28","startTime":"07:41:54","sport":"Ride","name":"晨间骑行","distanceKm":4.2083,"durationSec":730,"elevationGain":null,"load":17,"avgPower":null,"url":"https://www.strava.com/activities/19118137784"},{"date":"2026-06-27","startTime":"10:01:10","sport":"Ride","name":"晨间骑行","distanceKm":11.9795,"durationSec":1153,"elevationGain":null,"load":18,"avgPower":null,"url":"https://www.strava.com/activities/19118137783"},{"date":"2026-06-24","startTime":"22:05:40","sport":"VirtualRide","name":"Zwift - Pacer Group Ride with Miguel","distanceKm":33.2537,"durationSec":3643,"elevationGain":null,"load":42,"avgPower":null,"url":"https://www.strava.com/activities/19050296127"},{"date":"2026-06-23","startTime":"19:15:44","sport":"Ride","name":"傍晚骑行","distanceKm":38.0666,"durationSec":4082,"elevationGain":null,"load":106,"avgPower":null,"url":"https://www.strava.com/activities/19037256583"},{"date":"2026-06-21","startTime":"18:33:35","sport":"Ride","name":"傍晚骑行","distanceKm":57.0112,"durationSec":9136,"elevationGain":null,"load":90,"avgPower":null,"url":"https://www.strava.com/activities/19037256346"},{"date":"2026-06-20","startTime":"05:50:44","sport":"Ride","name":"晨间骑行","distanceKm":89.2642,"durationSec":12927,"elevationGain":null,"load":214,"avgPower":null,"url":"https://www.strava.com/activities/18994153717"},{"date":"2026-06-16","startTime":"18:35:57","sport":"Ride","name":"傍晚骑行","distanceKm":58.5285,"durationSec":7681,"elevationGain":null,"load":153,"avgPower":null,"url":"https://www.strava.com/activities/18945634576"},{"date":"2026-06-14","startTime":"19:15:50","sport":"Ride","name":"傍晚骑行","distanceKm":27.43,"durationSec":3200,"elevationGain":null,"load":69,"avgPower":null,"url":"https://www.strava.com/activities/18918186121"},{"date":"2026-06-13","startTime":"05:18:30","sport":"Ride","name":"晨间骑行","distanceKm":103.358,"durationSec":16194,"elevationGain":null,"load":127,"avgPower":null,"url":"https://www.strava.com/activities/18918186265"},{"date":"2026-06-09","startTime":"19:06:48","sport":"Ride","name":"傍晚骑行","distanceKm":30.0779,"durationSec":3903,"elevationGain":null,"load":61,"avgPower":null,"url":"https://www.strava.com/activities/18851381394"},{"date":"2026-06-08","startTime":"21:14:09","sport":"VirtualRide","name":"Zwift - Climb Portal: Alto de Patios at 100% Elevation in France","distanceKm":26.6039,"durationSec":5049,"elevationGain":null,"load":90,"avgPower":null,"url":"https://www.strava.com/activities/18837391861"},{"date":"2026-06-07","startTime":"05:05:09","sport":"Ride","name":"晨间骑行","distanceKm":101.997,"durationSec":11510,"elevationGain":null,"load":223,"avgPower":null,"url":"https://www.strava.com/activities/18819952506"},{"date":"2026-06-05","startTime":"19:39:51","sport":"Ride","name":"傍晚骑行","distanceKm":38.8058,"durationSec":5037,"elevationGain":null,"load":62,"avgPower":null,"url":"https://www.strava.com/activities/18819944237"},{"date":"2026-06-03","startTime":"18:44:41","sport":"Ride","name":"傍晚骑行","distanceKm":52.0999,"durationSec":7254,"elevationGain":null,"load":96,"avgPower":null,"url":"https://www.strava.com/activities/18779022035"},{"date":"2026-05-30","startTime":"09:31:49","sport":"Ride","name":"晨间骑行","distanceKm":100.008,"durationSec":11635,"elevationGain":null,"load":191,"avgPower":null,"url":"https://www.strava.com/activities/18719280513"},{"date":"2026-05-29","startTime":"08:33:20","sport":"Ride","name":"晨间骑行","distanceKm":65.0028,"durationSec":9049,"elevationGain":null,"load":144,"avgPower":null,"url":"https://www.strava.com/activities/18703391286"},{"date":"2026-05-27","startTime":"06:07:05","sport":"Ride","name":"晨间骑行","distanceKm":100.008,"durationSec":10849,"elevationGain":null,"load":332,"avgPower":null,"url":"https://www.strava.com/activities/18670975583"},{"date":"2026-05-24","startTime":"08:17:01","sport":"Ride","name":"晨间骑行","distanceKm":100.008,"durationSec":12016,"elevationGain":null,"load":323,"avgPower":null,"url":"https://www.strava.com/activities/18634035597"},{"date":"2026-05-23","startTime":"14:36:32","sport":"Ride","name":"午后骑行","distanceKm":37.7704,"durationSec":5843,"elevationGain":null,"load":77,"avgPower":null,"url":"https://www.strava.com/activities/18634035116"},{"date":"2026-05-20","startTime":"18:51:38","sport":"Ride","name":"傍晚骑行","distanceKm":52.0054,"durationSec":7217,"elevationGain":null,"load":148,"avgPower":null,"url":"https://www.strava.com/activities/18586193155"},{"date":"2026-05-19","startTime":"22:30:38","sport":"VirtualRide","name":"Zwift - 1","distanceKm":5.0887,"durationSec":1475,"elevationGain":null,"load":28,"avgPower":null,"url":"https://www.strava.com/activities/18568998675"},{"date":"2026-05-16","startTime":"07:14:39","sport":"Ride","name":"晨间骑行","distanceKm":200.002,"durationSec":23953,"elevationGain":null,"load":344,"avgPower":null,"url":"https://www.strava.com/activities/18530716599"},{"date":"2026-05-14","startTime":"19:35:02","sport":"Ride","name":"傍晚骑行","distanceKm":26.7486,"durationSec":3437,"elevationGain":null,"load":50,"avgPower":null,"url":"https://www.strava.com/activities/18530707462"},{"date":"2026-05-10","startTime":"04:34:22","sport":"Ride","name":"晨间骑行","distanceKm":100.004,"durationSec":11948,"elevationGain":null,"load":247,"avgPower":null,"url":"https://www.strava.com/activities/18446840211"},{"date":"2026-05-08","startTime":"21:38:01","sport":"VirtualRide","name":"Zwift - Pacer Group Ride with Miguel","distanceKm":32.6019,"durationSec":3610,"elevationGain":null,"load":53,"avgPower":null,"url":"https://www.strava.com/activities/18426158412"},{"date":"2026-05-05","startTime":"07:08:25","sport":"Ride","name":"晨间骑行","distanceKm":100,"durationSec":11737,"elevationGain":null,"load":309,"avgPower":null,"url":"https://www.strava.com/activities/18381463004"},{"date":"2026-05-02","startTime":"05:20:31","sport":"Ride","name":"晨间骑行","distanceKm":135.999,"durationSec":15985,"elevationGain":null,"load":293,"avgPower":null,"url":"https://www.strava.com/activities/18341097288"},{"date":"2026-04-29","startTime":"18:40:49","sport":"Ride","name":"傍晚骑行","distanceKm":24.6041,"durationSec":3298,"elevationGain":null,"load":36,"avgPower":null,"url":"https://www.strava.com/activities/18313973804"},{"date":"2026-04-26","startTime":"04:15:32","sport":"Ride","name":"晨间骑行","distanceKm":317.028,"durationSec":40177,"elevationGain":null,"load":611,"avgPower":null,"url":"https://www.strava.com/activities/18266758945"},{"date":"2026-04-22","startTime":"18:32:09","sport":"Ride","name":"傍晚骑行","distanceKm":34.5477,"durationSec":3693,"elevationGain":null,"load":89,"avgPower":null,"url":"https://www.strava.com/activities/18215607580"},{"date":"2026-04-21","startTime":"18:43:12","sport":"Ride","name":"傍晚骑行","distanceKm":30.8127,"durationSec":3381,"elevationGain":null,"load":92,"avgPower":null,"url":"https://www.strava.com/activities/18198501615"},{"date":"2026-04-20","startTime":"21:20:46","sport":"VirtualRide","name":"Zwift - Foundations","distanceKm":32.767,"durationSec":3859,"elevationGain":null,"load":55,"avgPower":null,"url":"https://www.strava.com/activities/18184629533"},{"date":"2026-04-18","startTime":"07:36:26","sport":"Ride","name":"晨间骑行","distanceKm":113.267,"durationSec":14490,"elevationGain":null,"load":286,"avgPower":null,"url":"https://www.strava.com/activities/18161664129"},{"date":"2026-04-16","startTime":"18:39:09","sport":"Ride","name":"傍晚骑行","distanceKm":32.1096,"durationSec":3643,"elevationGain":null,"load":79,"avgPower":null,"url":"https://www.strava.com/activities/18132152376"},{"date":"2026-04-14","startTime":"21:49:38","sport":"VirtualRide","name":"Zwift - Exigent","distanceKm":14.5431,"durationSec":1884,"elevationGain":null,"load":27,"avgPower":null,"url":"https://www.strava.com/activities/18105213371"},{"date":"2026-04-12","startTime":"08:03:54","sport":"Ride","name":"晨间骑行","distanceKm":100.039,"durationSec":12413,"elevationGain":null,"load":238,"avgPower":null,"url":"https://www.strava.com/activities/18077925269"},{"date":"2026-04-06","startTime":"12:43:19","sport":"Ride","name":"午间骑行","distanceKm":105.034,"durationSec":12364,"elevationGain":null,"load":233,"avgPower":null,"url":"https://www.strava.com/activities/17997384659"},{"date":"2026-04-04","startTime":"06:20:28","sport":"Ride","name":"晨间骑行","distanceKm":200,"durationSec":25144,"elevationGain":null,"load":421,"avgPower":null,"url":"https://www.strava.com/activities/17974078138"},{"date":"2026-04-02","startTime":"21:57:38","sport":"VirtualRide","name":"Zwift - Potpourri","distanceKm":31.8898,"durationSec":3616,"elevationGain":null,"load":61,"avgPower":null,"url":"https://www.strava.com/activities/17950910397"},{"date":"2026-03-31","startTime":"21:45:14","sport":"VirtualRide","name":"Zwift - Malevolent","distanceKm":32.1171,"durationSec":3611,"elevationGain":null,"load":75,"avgPower":null,"url":"https://www.strava.com/activities/17925740877"},{"date":"2026-03-29","startTime":"13:38:54","sport":"Ride","name":"午后骑行","distanceKm":25.5005,"durationSec":3654,"elevationGain":null,"load":32,"avgPower":null,"url":"https://www.strava.com/activities/17897858136"},{"date":"2026-03-28","startTime":"08:07:57","sport":"Ride","name":"晨间骑行","distanceKm":105.009,"durationSec":13043,"elevationGain":null,"load":232,"avgPower":null,"url":"https://www.strava.com/activities/17884455604"},{"date":"2026-03-25","startTime":"22:00:20","sport":"VirtualRide","name":"Zwift - Circus","distanceKm":17.5844,"durationSec":2239,"elevationGain":null,"load":46,"avgPower":null,"url":"https://www.strava.com/activities/17853982728"},{"date":"2026-03-24","startTime":"21:24:15","sport":"VirtualRide","name":"Zwift - Melange","distanceKm":47.7079,"durationSec":5420,"elevationGain":null,"load":86,"avgPower":null,"url":"https://www.strava.com/activities/17841220745"},{"date":"2026-03-23","startTime":"21:58:43","sport":"VirtualRide","name":"Zwift - Hang Ten","distanceKm":31.8763,"durationSec":3654,"elevationGain":null,"load":65,"avgPower":null,"url":"https://www.strava.com/activities/17828442570"},{"date":"2026-03-20","startTime":"08:08:35","sport":"Ride","name":"晨间骑行","distanceKm":210,"durationSec":26774,"elevationGain":null,"load":351,"avgPower":null,"url":"https://www.strava.com/activities/17790816851"},{"date":"2026-03-17","startTime":"21:54:29","sport":"VirtualRide","name":"Zwift - Spaded Sweetie","distanceKm":30.7256,"durationSec":3613,"elevationGain":null,"load":74,"avgPower":null,"url":"https://www.strava.com/activities/17754918846"},{"date":"2026-03-15","startTime":"10:03:47","sport":"Ride","name":"晨间骑行","distanceKm":100.01,"durationSec":12450,"elevationGain":null,"load":230,"avgPower":null,"url":"https://www.strava.com/activities/17728682990"},{"date":"2026-03-13","startTime":"22:09:47","sport":"VirtualRide","name":"Zwift - Cucumber","distanceKm":50.464,"durationSec":5431,"elevationGain":null,"load":108,"avgPower":null,"url":"https://www.strava.com/activities/17709108622"},{"date":"2026-03-10","startTime":"21:48:53","sport":"VirtualRide","name":"Zwift - Giza","distanceKm":26.2031,"durationSec":3608,"elevationGain":null,"load":56,"avgPower":null,"url":"https://www.strava.com/activities/17673122547"},{"date":"2026-03-08","startTime":"09:59:44","sport":"Ride","name":"晨间骑行","distanceKm":120.022,"durationSec":15363,"elevationGain":null,"load":242,"avgPower":null,"url":"https://www.strava.com/activities/17644954468"},{"date":"2026-03-07","startTime":"12:33:52","sport":"Ride","name":"午间骑行","distanceKm":65.302,"durationSec":9329,"elevationGain":null,"load":149,"avgPower":null,"url":"https://www.strava.com/activities/17634344816"},{"date":"2026-03-05","startTime":"21:58:39","sport":"VirtualRide","name":"Zwift - LOX","distanceKm":31.8215,"durationSec":3614,"elevationGain":null,"load":78,"avgPower":null,"url":"https://www.strava.com/activities/17613871576"},{"date":"2026-03-04","startTime":"21:57:30","sport":"VirtualRide","name":"Zwift - C.A.","distanceKm":30.3574,"durationSec":3626,"elevationGain":null,"load":57,"avgPower":null,"url":"https://www.strava.com/activities/17601470030"},{"date":"2026-03-03","startTime":"22:23:08","sport":"VirtualRide","name":"Zwift - Uphill Battle","distanceKm":30.8496,"durationSec":3628,"elevationGain":null,"load":70,"avgPower":null,"url":"https://www.strava.com/activities/17589021360"},{"date":"2026-03-01","startTime":"14:48:04","sport":"VirtualRide","name":"Zwift - Kirizuma","distanceKm":47.5092,"durationSec":5472,"elevationGain":null,"load":110,"avgPower":null,"url":"https://www.strava.com/activities/17560620686"},{"date":"2026-02-25","startTime":"21:36:34","sport":"VirtualRide","name":"Zwift - Attack! on Neokyo All-Nighter in Makuri Islands","distanceKm":28.13,"durationSec":3619,"elevationGain":null,"load":60,"avgPower":null,"url":"https://www.strava.com/activities/17518585175"},{"date":"2026-02-24","startTime":"21:42:38","sport":"VirtualRide","name":"Zwift - 15.9 on Tempus Fugit in Watopia","distanceKm":31.9454,"durationSec":3620,"elevationGain":null,"load":74,"avgPower":null,"url":"https://www.strava.com/activities/17506264939"},{"date":"2026-02-23","startTime":"16:54:46","sport":"VirtualRide","name":"Zwift - Tine on Tempus Fugit in Watopia","distanceKm":30.1984,"durationSec":3618,"elevationGain":null,"load":55,"avgPower":null,"url":"https://www.strava.com/activities/17492035494"},{"date":"2026-02-21","startTime":"16:25:54","sport":"VirtualRide","name":"Zwift - HWBTWTDWH on Tempus Fugit in Watopia","distanceKm":48.5901,"durationSec":5470,"elevationGain":null,"load":94,"avgPower":null,"url":"https://www.strava.com/activities/17469256819"},{"date":"2026-02-19","startTime":"14:08:52","sport":"VirtualRide","name":"Zwift - #8 on Tempus Fugit in Watopia","distanceKm":29.6884,"durationSec":3620,"elevationGain":null,"load":69,"avgPower":null,"url":"https://www.strava.com/activities/17447119482"},{"date":"2026-02-18","startTime":"20:26:09","sport":"VirtualRide","name":"Zwift - Sneaky on Tempus Fugit in Watopia","distanceKm":32.1076,"durationSec":3706,"elevationGain":null,"load":55,"avgPower":null,"url":"https://www.strava.com/activities/17439151014"},{"date":"2026-02-17","startTime":"15:08:54","sport":"VirtualRide","name":"Zwift - Method on Tempus Fugit in Watopia","distanceKm":44.6412,"durationSec":5222,"elevationGain":null,"load":80,"avgPower":null,"url":"https://www.strava.com/activities/17424603435"},{"date":"2026-02-15","startTime":"16:01:18","sport":"VirtualRide","name":"Zwift - Escalation on Peaky Pavé in France","distanceKm":34.0988,"durationSec":5748,"elevationGain":null,"load":112,"avgPower":null,"url":"https://www.strava.com/activities/17402806283"},{"date":"2026-02-12","startTime":"21:35:09","sport":"VirtualRide","name":"Zwift - Purple Unicorn on Tempus Fugit in Watopia","distanceKm":57.3548,"durationSec":6333,"elevationGain":null,"load":128,"avgPower":null,"url":"https://www.strava.com/activities/17374371527"},{"date":"2026-02-11","startTime":"17:16:51","sport":"VirtualRide","name":"Zwift - Novanta on Tempus Fugit in Watopia","distanceKm":32.7641,"durationSec":3667,"elevationGain":null,"load":68,"avgPower":null,"url":"https://www.strava.com/activities/17360479159"},{"date":"2026-02-09","startTime":"21:43:31","sport":"VirtualRide","name":"Zwift - Amalgam on Tempus Fugit in Watopia","distanceKm":45.4818,"durationSec":5217,"elevationGain":null,"load":95,"avgPower":null,"url":"https://www.strava.com/activities/17339927576"},{"date":"2026-02-07","startTime":"13:55:33","sport":"VirtualRide","name":"Zwift - Yellow Unicorn on Tempus Fugit in Watopia","distanceKm":57.2697,"durationSec":6552,"elevationGain":null,"load":124,"avgPower":null,"url":"https://www.strava.com/activities/17313321812"},{"date":"2026-02-05","startTime":"21:29:20","sport":"VirtualRide","name":"Zwift - Ham Sandwich on Tempus Fugit in Watopia","distanceKm":33.5525,"durationSec":3754,"elevationGain":null,"load":74,"avgPower":null,"url":"https://www.strava.com/activities/17295770080"},{"date":"2026-02-04","startTime":"21:49:49","sport":"VirtualRide","name":"Zwift - Halvfems on Tempus Fugit in Watopia","distanceKm":33.5448,"durationSec":3739,"elevationGain":null,"load":66,"avgPower":null,"url":"https://www.strava.com/activities/17284449424"},{"date":"2026-02-03","startTime":"21:36:37","sport":"VirtualRide","name":"Zwift - What Goes Up, Must Come Down on Tempus Fugit in Watopia","distanceKm":34.4002,"durationSec":3626,"elevationGain":null,"load":73,"avgPower":null,"url":"https://www.strava.com/activities/17272367143"},{"date":"2026-02-01","startTime":"14:36:07","sport":"VirtualRide","name":"Zwift - Devedeset on Tempus Fugit in Watopia","distanceKm":31.5313,"durationSec":3685,"elevationGain":null,"load":62,"avgPower":null,"url":"https://www.strava.com/activities/17245718836"},{"date":"2026-01-31","startTime":"16:33:39","sport":"VirtualRide","name":"Zwift - Mishmash on Tempus Fugit in Watopia","distanceKm":50.6151,"durationSec":5463,"elevationGain":null,"load":90,"avgPower":null,"url":"https://www.strava.com/activities/17235546648"},{"date":"2026-01-30","startTime":"21:20:00","sport":"VirtualRide","name":"Zwift - Orange Unicorn on Tempus Fugit in Watopia","distanceKm":50.9722,"durationSec":5467,"elevationGain":null,"load":100,"avgPower":null,"url":"https://www.strava.com/activities/17228010090"},{"date":"2026-01-27","startTime":"21:31:40","sport":"VirtualRide","name":"Zwift - Pedaling Drills on Tempus Fugit in Watopia","distanceKm":16.7928,"durationSec":1829,"elevationGain":null,"load":28,"avgPower":null,"url":"https://www.strava.com/activities/17193963939"},{"date":"2026-01-26","startTime":"21:13:48","sport":"VirtualRide","name":"Zwift - Red Unicorn on Tempus Fugit in Watopia","distanceKm":51.9629,"durationSec":5529,"elevationGain":null,"load":96,"avgPower":null,"url":"https://www.strava.com/activities/17182985085"},{"date":"2026-01-24","startTime":"14:00:53","sport":"VirtualRide","name":"Zwift - LSD on Tempus Fugit in Watopia","distanceKm":53.1363,"durationSec":6046,"elevationGain":null,"load":65,"avgPower":null,"url":"https://www.strava.com/activities/17156895677"},{"date":"2026-01-23","startTime":"22:16:55","sport":"VirtualRide","name":"Zwift - VO2 Max - 4x4 (40/20) on Richmond Rollercoaster in Richmond","distanceKm":24.807,"durationSec":2920,"elevationGain":null,"load":48,"avgPower":null,"url":"https://www.strava.com/activities/17150553761"},{"date":"2026-01-21","startTime":"21:09:00","sport":"VirtualRide","name":"Zwift - Aerobic Builds on Ocean Lava Cliffside Loop in Watopia","distanceKm":22.2514,"durationSec":2672,"elevationGain":null,"load":34,"avgPower":null,"url":"https://www.strava.com/activities/17127507281"},{"date":"2026-01-20","startTime":"21:47:43","sport":"VirtualRide","name":"Zwift - 8/6/4min Threshold on Greatest London Flat in London","distanceKm":30.7126,"durationSec":3623,"elevationGain":null,"load":61,"avgPower":null,"url":"https://www.strava.com/activities/17116086339"},{"date":"2026-01-19","startTime":"21:06:06","sport":"VirtualRide","name":"Zwift - Extensive Anaerobic x 6 on BRAEk-fast Crits and Grits in Scotland","distanceKm":26.3116,"durationSec":3324,"elevationGain":null,"load":40,"avgPower":null,"url":"https://www.strava.com/activities/17103689066"},{"date":"2026-01-18","startTime":"13:34:51","sport":"VirtualRide","name":"Zwift - Vo2 Max 3min & 2min on Three Musketeers in France","distanceKm":38.5355,"durationSec":4496,"elevationGain":null,"load":80,"avgPower":null,"url":"https://www.strava.com/activities/17088434200"},{"date":"2026-01-16","startTime":"21:21:39","sport":"VirtualRide","name":"Zwift - 6 Bombs to Drop on Turf N Surf in Makuri Islands","distanceKm":28.1558,"durationSec":3692,"elevationGain":null,"load":63,"avgPower":null,"url":"https://www.strava.com/activities/17070047873"},{"date":"2026-01-15","startTime":"21:36:21","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":31.9363,"durationSec":3644,"elevationGain":null,"load":38,"avgPower":null,"url":"https://www.strava.com/activities/17059006023"},{"date":"2026-01-14","startTime":"21:14:49","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":64.3765,"durationSec":7246,"elevationGain":null,"load":77,"avgPower":null,"url":"https://www.strava.com/activities/17047745862"},{"date":"2026-01-12","startTime":"21:57:33","sport":"VirtualRide","name":"Zwift - Road to Sky in Watopia","distanceKm":20.0659,"durationSec":3628,"elevationGain":null,"load":48,"avgPower":null,"url":"https://www.strava.com/activities/17023370880"},{"date":"2026-01-11","startTime":"18:07:29","sport":"VirtualRide","name":"Zwift - Shisa Shakedown in Makuri Islands","distanceKm":14.714,"durationSec":1815,"elevationGain":null,"load":16,"avgPower":null,"url":"https://www.strava.com/activities/17009655138"},{"date":"2026-01-10","startTime":"17:04:30","sport":"VirtualRide","name":"Zwift - Dust In The Wind in Watopia","distanceKm":52.6931,"durationSec":6167,"elevationGain":null,"load":77,"avgPower":null,"url":"https://www.strava.com/activities/16998447054"},{"date":"2026-01-08","startTime":"21:30:33","sport":"VirtualRide","name":"Zwift - Road to Sky in Watopia","distanceKm":31.6256,"durationSec":5082,"elevationGain":null,"load":85,"avgPower":null,"url":"https://www.strava.com/activities/16979811713"},{"date":"2026-01-06","startTime":"21:43:42","sport":"VirtualRide","name":"Zwift - Oh Hill No in Watopia","distanceKm":31.224,"durationSec":5031,"elevationGain":null,"load":94,"avgPower":null,"url":"https://www.strava.com/activities/16957384044"},{"date":"2026-01-04","startTime":"21:26:35","sport":"VirtualRide","name":"Zwift - Oh Hill No in Watopia","distanceKm":23.4628,"durationSec":4348,"elevationGain":null,"load":82,"avgPower":null,"url":"https://www.strava.com/activities/16935426593"},{"date":"2026-01-03","startTime":"14:34:46","sport":"VirtualRide","name":"Zwift - Tempus Fugit in Watopia","distanceKm":62.1003,"durationSec":6906,"elevationGain":null,"load":76,"avgPower":null,"url":"https://www.strava.com/activities/16920212417"},{"date":"2026-01-02","startTime":"14:21:12","sport":"VirtualRide","name":"Zwift - Explosive SST #2 on Tempus Fugit in Watopia","distanceKm":60.876,"durationSec":7187,"elevationGain":null,"load":89,"avgPower":null,"url":"https://www.strava.com/activities/16909661269"}]}</script>
+<script>
+(function(){
+  'use strict';
+
+  // ---------- 工具 ----------
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const NI = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 0 });
+  const N1 = new Intl.NumberFormat('zh-CN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const N2 = new Intl.NumberFormat('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtInt = v => NI.format(Math.round(v || 0));
+  const fmtKm = v => N2.format(v || 0);
+  const fmtKm1 = v => N1.format(v || 0);
+  const fmtDur = s => {
+    s = Math.round(s || 0);
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  };
+  const fmtDurShort = s => {
+    s = Math.round(s || 0);
+    const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
+    return h ? (h + ' 小时 ' + m + ' 分') : (m + ' 分');
+  };
+  const WEEK = ['周日','周一','周二','周三','周四','周五','周六'];
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const parseDay = s => new Date(s + 'T00:00:00');
+
+  const SPORT = { VirtualRide: '虚拟骑行', Ride: '骑行', EBikeRide: '电助力骑行', GravelRide: '砾石骑行', MountainBikeRide: '山地骑行' };
+  const sportLabel = s => SPORT[s] || s || '其他';
+  const speedOf = a => (a.durationSec ? a.distanceKm / (a.durationSec / 3600) : 0);
+
+  // ---------- 数据 ----------
+  let ACT = [];
+  try {
+    const raw = JSON.parse($('#log-data').textContent || '[]');
+    ACT = (raw.activities || []).slice();
+  } catch (e) { ACT = []; }
+
+  ACT.forEach(a => {
+    a.day = parseDay(a.date);
+    a.speed = speedOf(a);
+    a.hour = a.startTime ? Number(a.startTime.slice(0, 2)) : null;
+  });
+  ACT.sort((a, b) => (b.date + (b.startTime || '')).localeCompare(a.date + (a.startTime || '')));
+
+  const YEARS = Array.from(new Set(ACT.map(a => a.date.slice(0, 4)))).sort();
+  const YEAR = YEARS[YEARS.length - 1] || String(new Date().getFullYear());
+  const YEAR_ACT = ACT.filter(a => a.date.slice(0, 4) === YEAR);
+
+  // ---------- 概览 ----------
+  function sum(list) {
+    return {
+      count: list.length,
+      distance: list.reduce((s, a) => s + (a.distanceKm || 0), 0),
+      duration: list.reduce((s, a) => s + (a.durationSec || 0), 0),
+      load: list.reduce((s, a) => s + (a.load || 0), 0),
+      days: new Set(list.map(a => a.date)).size
+    };
+  }
+
+  const TOT = sum(YEAR_ACT);
+  const first = YEAR_ACT.length ? YEAR_ACT[YEAR_ACT.length - 1].date : '';
+  const last = YEAR_ACT.length ? YEAR_ACT[0].date : '';
+
+  function renderHero() {
+    $('#hero-scope').textContent = YEAR + ' 年 · ' + TOT.count + ' 次出发 · ' + TOT.days + ' 天有记录';
+    $('#hero-line').innerHTML =
+      '一年 <b>' + fmtInt(TOT.distance) + ' km</b>，<b>' + fmtDur(TOT.duration) + '</b> 小时的车轮时间，' +
+      '平均每周 <b>' + N1.format(TOT.count / 52) + '</b> 次，单次 <b>' + fmtKm1(TOT.distance / Math.max(1, TOT.count)) + ' km</b>。';
+    if (first && last) $('#hero-scope').textContent = YEAR + ' 年 · ' + first.replace(/-/g, '.') + ' — ' + last.replace(/-/g, '.') + ' · ' + TOT.count + ' 次出发';
+  }
+
+  // ---------- 近期摘要 ----------
+  let range = 'rolling';
+
+  function rangeBounds(mode) {
+    const today = new Date();
+    const end = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    if (mode === 'week') {
+      const dow = (end.getDay() + 6) % 7; // 周一为一周起点
+      const start = new Date(end); start.setDate(end.getDate() - dow);
+      return { start, end };
+    }
+    const start = new Date(end); start.setDate(end.getDate() - 6);
+    return { start, end };
+  }
+
+  function renderSummary() {
+    const b = rangeBounds(range);
+    const list = ACT.filter(a => a.day >= b.start && a.day <= b.end);
+    const s = sum(list);
+    $('#summary-period').textContent = iso(b.start).replace(/-/g, '.') + ' — ' + iso(b.end).replace(/-/g, '.');
+    const cells = [
+      ['运动次数', fmtInt(s.count), '次'],
+      ['累计距离', fmtKm(s.distance), 'km'],
+      ['运动时长', fmtDur(s.duration), ''],
+      ['训练负荷', fmtInt(s.load), ''],
+      ['活跃天数', fmtInt(s.days), '天']
+    ];
+    $('#summary-stats').innerHTML = cells.map(c =>
+      '<div><dt>' + c[0] + '</dt><dd class="num">' + c[1] + (c[2] ? '<small>' + c[2] + '</small>' : '') + '</dd></div>'
+    ).join('');
+    renderRecent(list, range === 'week' ? '本周' : '最近 7 天');
+  }
+
+  // ---------- 近期活动卡 ----------
+  function cardHTML(a) {
+    const dow = WEEK[a.day.getDay()];
+    const md = (a.day.getMonth() + 1) + ' 月 ' + a.day.getDate() + ' 日';
+    const name = (a.name || '').trim();
+    const link = a.url ? '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer">' : '<span>';
+    const linkEnd = a.url ? ' ↗</a>' : '</span>';
+    return '<article class="card">' +
+      '<div class="card-body">' +
+        '<div class="card-top"><span class="sport-dot" aria-hidden="true"></span><span>' + sportLabel(a.sport) + '</span></div>' +
+        (name ? '<p class="card-name" title="' + name.replace(/"/g, '&quot;') + '">' + name + '</p>' : '') +
+        '<p class="card-dist num">' + fmtKm(a.distanceKm) + '<small>km</small></p>' +
+        '<div class="card-meta">' +
+          '<span class="num">' + fmtDur(a.durationSec) + '<small>时长</small></span>' +
+          '<span class="num">' + fmtKm1(a.speed) + '<small>km/h</small></span>' +
+        '</div>' +
+        '<p class="card-day">' + md + ' · ' + dow + ' · ' + link + 'Strava' + linkEnd + '</p>' +
+      '</div>' +
+      '<div class="card-load"><b class="num">' + (a.load != null ? fmtInt(a.load) : '—') + '</b><i>负荷</i></div>' +
+    '</article>';
+  }
+
+  function renderRecent(list, title) {
+    $('#recent-title').textContent = title;
+    $('#recent-note').textContent = list.length + ' 次运动';
+    $('#recent-cards').innerHTML = list.length
+      ? list.map(cardHTML).join('')
+      : '<p style="color:var(--dim);font-size:13.5px">这段时间没有记录。</p>';
+  }
+
+  // ---------- 历史 ----------
+  let filterState = { start: '', end: '', sport: '', sort: 'date-desc' };
+  let shown = 12;
+
+  function filtered() {
+    let list = ACT.slice();
+    if (filterState.start) list = list.filter(a => a.date >= filterState.start);
+    if (filterState.end) list = list.filter(a => a.date <= filterState.end);
+    if (filterState.sport) list = list.filter(a => a.sport === filterState.sport);
+    const s = filterState.sort;
+    list.sort((a, b) => {
+      if (s === 'date-asc') return (a.date + (a.startTime || '')).localeCompare(b.date + (b.startTime || ''));
+      if (s === 'distance-desc') return b.distanceKm - a.distanceKm;
+      if (s === 'distance-asc') return a.distanceKm - b.distanceKm;
+      if (s === 'duration-desc') return b.durationSec - a.durationSec;
+      if (s === 'load-desc') return (b.load || 0) - (a.load || 0);
+      return (b.date + (b.startTime || '')).localeCompare(a.date + (a.startTime || ''));
+    });
+    return list;
+  }
+
+  function renderLog(reset) {
+    if (reset) shown = 12;
+    const list = filtered();
+    const slice = list.slice(0, shown);
+    $('#log-body').innerHTML = slice.map(a => {
+      const d = a.day;
+      const name = (a.name || '').trim();
+      const cells =
+        '<td class="date"><time datetime="' + a.date + '">' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日<small>' + a.date.slice(0, 4) + ' · ' + WEEK[d.getDay()] + '</small></time></td>' +
+        '<td>' + (a.url
+          ? '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer" title="' + name.replace(/"/g, '&quot;') + '">' + sportLabel(a.sport) + ' ↗</a>'
+          : sportLabel(a.sport)) + '</td>' +
+        '<td class="num">' + fmtKm(a.distanceKm) + '<small>km</small></td>' +
+        '<td class="num">' + fmtDur(a.durationSec) + '</td>' +
+        '<td class="num">' + fmtKm1(a.speed) + '<small>km/h</small></td>' +
+        '<td class="num">' + (a.load != null ? fmtInt(a.load) : '—') + '</td>';
+      return '<tr>' + cells + '</tr>';
+    }).join('');
+    $('#log-more').hidden = list.length <= shown;
+    $('#log-more').textContent = '加载更多（还有 ' + Math.max(0, list.length - shown) + ' 条）';
+    const totalRow = list.length ? list.reduce((s, a) => s + a.distanceKm, 0) : 0;
+    $('#history-total').textContent = '共 ' + list.length + ' 条' + (list.length !== ACT.length ? '（已筛选）' : '') +
+      ' · 合计 ' + fmtInt(totalRow) + ' km';
+  }
+
+  $('#log-more').addEventListener('click', () => { shown += 30; renderLog(false); });
+  $('#f-apply').addEventListener('click', () => {
+    filterState.start = $('#f-start').value;
+    filterState.end = $('#f-end').value;
+    filterState.sport = $('#f-sport').value;
+    filterState.sort = $('#f-sort').value;
+    renderLog(true);
+  });
+  $('#f-reset').addEventListener('click', () => {
+    $('#f-start').value = ''; $('#f-end').value = ''; $('#f-sport').value = ''; $('#f-sort').value = 'date-desc';
+    filterState = { start: '', end: '', sport: '', sort: 'date-desc' };
+    renderLog(true);
+  });
+
+  // ---------- 日历 ----------
+  function renderCalendar() {
+    const byDay = new Map();
+    YEAR_ACT.forEach(a => {
+      const k = a.date;
+      byDay.set(k, (byDay.get(k) || 0) + (a.distanceKm || 0));
+    });
+    const vals = Array.from(byDay.values());
+    const max = Math.max.apply(null, vals.concat([1]));
+    const level = v => {
+      if (!v) return 0;
+      const r = v / max;
+      if (r > 0.72) return 4;
+      if (r > 0.45) return 3;
+      if (r > 0.2) return 2;
+      return 1;
+    };
+
+    const start = new Date(Number(YEAR), 0, 1);
+    const end = new Date(Number(YEAR), 11, 31);
+    // 周一为列首
+    const offset = (start.getDay() + 6) % 7;
+    const cells = [];
+    for (let i = 0; i < offset; i++) cells.push(null);
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) cells.push(new Date(d));
+    while (cells.length % 7) cells.push(null);
+
+    $('#cal-grid').style.gridTemplateColumns = 'repeat(' + (cells.length / 7) + ', 1fr)';
+    $('#cal-grid').innerHTML = cells.map(d => {
+      if (!d) return '<i style="background:transparent"></i>';
+      const key = iso(d);
+      const v = byDay.get(key) || 0;
+      return '<i class="l' + level(v) + '" title="' + key + ' · ' + (v ? fmtKm1(v) + ' km' : '没有记录') + '"></i>';
+    }).join('');
+
+    // 月份标签：每月 1 日所在列
+    const weeks = cells.length / 7;
+    const labels = new Array(weeks).fill('');
+    cells.forEach((d, i) => {
+      if (d && d.getDate() === 1) labels[Math.floor(i / 7)] = (d.getMonth() + 1) + '月';
+    });
+    $('#cal-months').style.gridTemplateColumns = 'repeat(' + weeks + ', 1fr)';
+    $('#cal-months').innerHTML = labels.map(t => '<span>' + t + '</span>').join('');
+
+    const activeDays = byDay.size;
+    const totalDays = Math.round((end - start) / 86400000) + 1;
+    $('#cal-note').textContent = activeDays + ' / ' + totalDays + ' 天有记录 · ' + Math.round(activeDays / totalDays * 100) + '% 的日子在骑';
+  }
+
+  // ---------- 趋势 ----------
+  let metric = 'distance';
+
+  function monthAgg() {
+    return Array.from({ length: 12 }, (_, i) => {
+      const list = YEAR_ACT.filter(a => Number(a.date.slice(5, 7)) === i + 1);
+      const s = sum(list);
+      return { month: i + 1, ...s };
+    });
+  }
+
+  function metricOf(m) {
+    if (metric === 'duration') return m.duration;
+    if (metric === 'count') return m.count;
+    if (metric === 'load') return m.load;
+    return m.distance;
+  }
+
+  function renderBars() {
+    const months = monthAgg();
+    const vals = months.map(metricOf);
+    const max = Math.max.apply(null, vals.concat([1]));
+    const peak = vals.indexOf(Math.max.apply(null, vals));
+    $('#bars').innerHTML = months.map((m, i) => {
+      const v = vals[i];
+      const h = Math.max(2, (v / max) * 100);
+      const label = metric === 'duration' ? (v ? Math.round(v / 3600) + 'h' : '') : (v ? fmtInt(v) : '');
+      return '<div class="bar-col' + (i === peak && v ? ' is-peak' : '') + '">' +
+        '<span class="bar-track"><span class="bar-val num" style="bottom:calc(' + h.toFixed(2) + '% + 5px)">' + label + '</span>' +
+        '<span class="bar-fill" style="height:' + h.toFixed(2) + '%"></span></span>' +
+        '<span class="bar-label">' + (i + 1) + '</span></div>';
+    }).join('');
+    const unit = metric === 'distance' ? 'km' : metric === 'duration' ? '小时' : metric === 'count' ? '次' : '';
+    const show = v => metric === 'duration' ? Math.round(v / 3600) : fmtInt(v);
+    $('#chart-title').textContent = '每月' + (metric === 'distance' ? '距离' : metric === 'duration' ? '时长' : metric === 'count' ? '次数' : '训练负荷');
+    $('#chart-sum').textContent = '峰值 ' + (peak + 1) + ' 月 ' + show(vals[peak]) + ' ' + unit + ' · 月均 ' + show(vals.reduce((a, b) => a + b, 0) / 12) + ' ' + unit;
+  }
+
+  // ---------- 个人最佳 ----------
+  function best(list, key) {
+    return list.reduce((b, a) => (!b || (a[key] || 0) > (b[key] || 0) ? a : b), null);
+  }
+
+  function renderBests() {
+    const long = best(YEAR_ACT, 'distanceKm');
+    const dur = best(YEAR_ACT, 'durationSec');
+    const fast = YEAR_ACT.filter(a => a.distanceKm >= 10).reduce((b, a) => (!b || a.speed > b.speed ? a : b), null);
+    const load = YEAR_ACT.filter(a => a.load != null).reduce((b, a) => (!b || a.load > b.load ? a : b), null);
+
+    const item = (k, v, small, a, extra) => {
+      const when = a ? a.date.replace(/-/g, '.') + ' · ' + sportLabel(a.sport) + (extra ? ' · ' + extra : '') : '—';
+      const link = a && a.url ? ' · <a href="' + a.url + '" target="_blank" rel="noopener noreferrer">查看 ↗</a>' : '';
+      return '<div class="best"><p class="best-k">' + k + '</p>' +
+        '<p class="best-v num">' + v + (small ? '<small>' + small + '</small>' : '') + '</p>' +
+        '<p class="best-m">' + when + link + '</p></div>';
+    };
+
+    $('#bests-list').innerHTML = [
+      item('最远的一次', long ? fmtKm(long.distanceKm) : '—', 'km', long),
+      item('最久的一次', dur ? fmtDur(dur.durationSec) : '—', '', dur),
+      item('最快均速', fast ? fmtKm1(fast.speed) : '—', 'km/h', fast, fast ? fmtKm1(fast.distanceKm) + ' km' : ''),
+      item('单次负荷最高', load ? fmtInt(load.load) : '—', '', load, load ? fmtDurShort(load.durationSec) : '')
+    ].join('');
+    $('#bests-note').textContent = '基于 ' + YEAR_ACT.length + ' 条记录';
+  }
+
+  // ---------- 里程碑 ----------
+  function renderMiles() {
+    const asc = YEAR_ACT.slice().sort((a, b) => (a.date + (a.startTime || '')).localeCompare(b.date + (b.startTime || '')));
+    let total = 0;
+    const hits = [];
+    let nextMark = 1000;
+    asc.forEach(a => {
+      total += a.distanceKm || 0;
+      while (total >= nextMark) {
+        hits.push({ mark: nextMark, a, total });
+        nextMark += 1000;
+      }
+    });
+    $('#miles').innerHTML = hits.slice(-6).reverse().map(h =>
+      '<div class="mile"><span class="mile-k num">' + fmtInt(h.mark) + ' km</span>' +
+      '<span class="mile-n">' + (h.a.name || sportLabel(h.a.sport)) + '</span>' +
+      '<span class="mile-d num">' + h.a.date.replace(/-/g, '.') + '</span></div>'
+    ).join('') || '<div class="mile"><span class="mile-n">还没有跨过 1,000 km</span></div>';
+  }
+
+  // ---------- 分享卡片 ----------
+  function drawShare() {
+    const cv = $('#share-canvas');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height, M = 84;
+    const BG = '#131313', INK = '#f5f5f5', DIM = '#8f8f8f', ACC = '#fc4c02';
+
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = ACC; ctx.fillRect(M, 96, 6, 72);
+    ctx.fillStyle = INK;
+    ctx.font = '700 46px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('小可的运动日志', M + 26, 132);
+    ctx.fillStyle = DIM;
+    ctx.font = '500 28px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(YEAR + ' · ' + first.replace(/-/g, '.') + ' — ' + last.replace(/-/g, '.'), M + 26, 172);
+
+    // 主数字
+    ctx.fillStyle = INK;
+    ctx.font = '800 168px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    const bigTxt = fmtInt(TOT.distance);
+    ctx.fillText(bigTxt, M, 400);
+    const bw = ctx.measureText(bigTxt).width;
+    ctx.fillStyle = DIM;
+    ctx.font = '600 42px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('km', M + bw + 16, 400);
+
+    // 四个数字
+    const stats = [
+      ['出发', fmtInt(TOT.count) + ' 次'],
+      ['时长', fmtDur(TOT.duration)],
+      ['活跃', TOT.days + ' 天'],
+      ['负荷', fmtInt(TOT.load)]
+    ];
+    stats.forEach((s, i) => {
+      const x = M + i * ((W - M * 2) / 4);
+      ctx.fillStyle = DIM; ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(s[0], x, 500);
+      ctx.fillStyle = INK; ctx.font = '700 40px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(s[1], x, 550);
+    });
+
+    // 月度柱
+    const months = monthAgg();
+    const vals = months.map(m => m.distance);
+    const mx = Math.max.apply(null, vals.concat([1]));
+    const barTop = 700, barH = 380, gap = 22;
+    const barW = (W - M * 2 - gap * 11) / 12;
+    ctx.fillStyle = DIM; ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('每月距离', M, barTop - 30);
+    vals.forEach((v, i) => {
+      const x = M + i * (barW + gap);
+      const h = Math.max(6, (v / mx) * barH);
+      ctx.fillStyle = v === mx ? ACC : '#333';
+      ctx.fillRect(x, barTop + barH - h, barW, h);
+      ctx.fillStyle = DIM; ctx.font = '500 20px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(i + 1), x + barW / 2, barTop + barH + 34);
+      ctx.textAlign = 'left';
+    });
+
+    // 底部
+    const long = best(YEAR_ACT, 'distanceKm');
+    ctx.strokeStyle = '#333'; ctx.beginPath();
+    ctx.moveTo(M, H - 210); ctx.lineTo(W - M, H - 210); ctx.stroke();
+    ctx.fillStyle = INK; ctx.font = '600 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('最远一次 ' + (long ? fmtKm(long.distanceKm) + ' km · ' + long.date.replace(/-/g, '.') : '—'), M, H - 156);
+    ctx.fillStyle = DIM; ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('最长连续 ' + streak().days + ' 天 · 单次平均 ' + fmtKm1(TOT.distance / Math.max(1, TOT.count)) + ' km', M, H - 116);
+    ctx.textAlign = 'right';
+    ctx.fillText('XIAOKE.LOG', W - M, H - 116);
+    ctx.textAlign = 'left';
+  }
+
+  function streak() {
+    const dates = Array.from(new Set(YEAR_ACT.map(a => a.date))).sort();
+    let bestRun = 0, end = '', run = 0, prev = null;
+    dates.forEach(d => {
+      const t = parseDay(d).getTime();
+      run = (prev !== null && t - prev === 86400000) ? run + 1 : 1;
+      if (run > bestRun) { bestRun = run; end = d; }
+      prev = t;
+    });
+    return { days: bestRun, end };
+  }
+
+  $('#share-save').addEventListener('click', () => {
+    $('#share-canvas').toBlob(blob => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = '运动日志-' + YEAR + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      $('#share-hint').textContent = '已保存 1080 × 1440 PNG';
+    }, 'image/png');
+  });
+
+  // ---------- 装备 ----------
+  function renderGear() {
+    const items = [
+      ['骑行台', 'Cycplus R200', '室内训练主力，Zwift / MyWhoosh 双开。'],
+      ['车辆', '公路车 + 骑行台车', '户外长距离与室内训练分开记录。'],
+      ['场地', '克拉玛依周边', '日常环线 + 周末长距离（乌尔禾、胡杨河一线）。'],
+      ['数据源', 'Intervals.icu 导出', '距离、时长、负荷；没有爬升与功率字段，所以本页不显示这两项。']
+    ];
+    $('#gear-list').innerHTML = items.map(i =>
+      '<div class="gear-item"><h3>' + i[0] + ' <span>· ' + i[1] + '</span></h3><p>' + i[2] + '</p></div>'
+    ).join('');
+  }
+
+  // ---------- 事件 ----------
+  $$('#recent .seg [data-range], .seg [data-range]').forEach(b => {
+    b.addEventListener('click', () => {
+      range = b.dataset.range;
+      $$('.seg [data-range]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      renderSummary();
+    });
+  });
+
+  $$('.seg [data-metric]').forEach(b => {
+    b.addEventListener('click', () => {
+      metric = b.dataset.metric;
+      $$('.seg [data-metric]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      renderBars();
+    });
+  });
+
+  // ---------- 启动 ----------
+  (function boot() {
+    if (!ACT.length) {
+      $('#hero-line').textContent = '没有读到内嵌数据。';
+      return;
+    }
+
+    // 类型下拉
+    const sports = Array.from(new Set(ACT.map(a => a.sport))).sort();
+    $('#f-sport').innerHTML = '<option value="">全部运动</option>' +
+      sports.map(s => '<option value="' + s + '">' + sportLabel(s) + '</option>').join('');
+
+    renderHero();
+    renderSummary();
+    renderLog(true);
+    renderCalendar();
+    renderBars();
+    renderBests();
+    renderMiles();
+    renderGear();
+    drawShare();
+
+    $('#foot-left').textContent = '数据来自 Intervals.icu 导出 · 单文件，无后端';
+    $('#foot-right').textContent = '更新于 ' + last.replace(/-/g, '.') + ' · ' + ACT.length + ' 条记录';
+    $('#share-hint').textContent = '点上面的按钮保存，或长按图片另存。';
+  })();
+})();
+</script>
+</body>
+</html>
