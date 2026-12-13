@@ -21,10 +21,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: 拉取骑行数据并重写页面
+      - name: 从 Strava 拉骑行数据并重写页面
         env:
-          INTERVALS_API_KEY: ${{ secrets.INTERVALS_API_KEY }}
-          INTERVALS_ATHLETE_ID: ${{ secrets.INTERVALS_ATHLETE_ID }}
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
         run: node scripts/refresh-data.mjs
       - name: 有变化就提交
         run: |
@@ -34,6 +35,6 @@ jobs:
             echo "数据没有变化，跳过提交"
           else
             git add index.html
-            git commit -m "chore(data): 更新骑行数据"
+            git commit -m "chore(data): 从 Strava 更新骑行数据"
             git push
           fi
