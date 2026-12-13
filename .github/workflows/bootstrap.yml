@@ -1,0 +1,28 @@
+name: bootstrap-index
+
+on:
+  push:
+    paths:
+      - '.github/bootstrap-trigger'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下载首版页面
+        run: |
+          curl -fL --retry 3 --retry-delay 4 "https://aka.doubaocdn.com/s/lpGA6ivaNS" -o index.html
+          ls -l index.html
+          head -c 80 index.html
+      - name: 提交首版
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "feat: 首版运动日志页面"
+          git push
