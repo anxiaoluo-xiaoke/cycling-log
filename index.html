@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#131313">
-<meta name="description" content="小可的运动日志：2026 年的骑行与虚拟骑行记录，趋势、日历、个人最佳与里程碑。">
-<title>小可的运动日志 · 2026</title>
+<meta name="description" content="小可Cyclist：2026 年的骑行与虚拟骑行记录，趋势、日历、个人最佳与里程碑。">
+<title>小可Cyclist · 2026</title>
 <style>
 :root{
   color-scheme:dark;
@@ -44,7 +44,7 @@ header.top{
 .mark i:nth-child(3){height:20px}
 .mark i:nth-child(4){height:11px;opacity:.65}
 .brand-text{display:flex;flex-direction:column;line-height:1.15}
-.brand-en{font-size:11px;letter-spacing:.22em;color:var(--dim);font-weight:600}
+.brand-en{font-size:10px;letter-spacing:.16em;color:var(--dim);font-weight:600}
 .brand-zh{font-size:14px;font-weight:600;letter-spacing:.01em}
 nav.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 nav.nav::-webkit-scrollbar{display:none}
@@ -226,7 +226,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
   <div class="top-in">
     <a class="brand" href="#top" aria-label="回到顶部">
       <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="brand-text"><span class="brand-en">XIAOKE.LOG</span><span class="brand-zh">小可的运动日志</span></span>
+      <span class="brand-text"><span class="brand-en">XIAOKE.CYCLIST</span><span class="brand-zh">小可Cyclist</span></span>
     </a>
     <nav class="nav" aria-label="页面导航">
       <a href="#recent">记录</a>
@@ -748,7 +748,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     ctx.fillStyle = ACC; ctx.fillRect(M, 96, 6, 72);
     ctx.fillStyle = INK;
     ctx.font = '700 46px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('小可的运动日志', M + 26, 132);
+    ctx.fillText('小可Cyclist', M + 26, 132);
     ctx.fillStyle = DIM;
     ctx.font = '500 28px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText(YEAR + ' · ' + first.replace(/-/g, '.') + ' — ' + last.replace(/-/g, '.'), M + 26, 172);
@@ -808,7 +808,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     ctx.fillStyle = DIM; ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText('最长连续 ' + streak().days + ' 天 · 单次平均 ' + fmtKm1(TOT.distance / Math.max(1, TOT.count)) + ' km', M, H - 116);
     ctx.textAlign = 'right';
-    ctx.fillText('XIAOKE.LOG', W - M, H - 116);
+    ctx.fillText('XIAOKE.CYCLIST', W - M, H - 116);
     ctx.textAlign = 'left';
   }
 
@@ -901,7 +901,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     renderGear();
     drawShare();
 
-    $('#foot-left').textContent = '数据来自 Strava，经 Intervals.icu 同步 · 只取骑行活动';
+    $('#foot-left').textContent = '数据来自 Strava';
     $('#foot-right').textContent = '更新于 ' + last.replace(/-/g, '.') + ' · ' + ACT.length + ' 条记录';
     $('#share-hint').textContent = '点上面的按钮保存，或长按图片另存。';
   })();
