@@ -35,6 +35,15 @@ if (!m) {
 
 let old = { activities: [] };
 try { old = JSON.parse(m[1] || '{"activities":[]}'); } catch {}
+
+// Intervals 的 activity 不带 strava_id，用旧数据里的日期+开始时间把 Strava 链接继承下来
+const oldUrls = new Map();
+for (const a of old.activities || []) {
+  if (!a.url) continue;
+  oldUrls.set(a.date + ' ' + (a.startTime || ''), a.url);
+  if (!oldUrls.has(a.date)) oldUrls.set(a.date, a.url);
+}
+
 const years = [...new Set((old.activities || []).map(a => String(a.date).slice(0, 4)))].sort();
 const oldestYear = Number(years[0] || new Date().getFullYear());
 
@@ -57,18 +66,22 @@ const activities = (Array.isArray(list) ? list : [])
   .filter(a => TYPES.has(a.type))
   .map(a => {
     const t = String(a.start_date_local || a.start_date || '');
+    const date = t.slice(0, 10);
+    const startTime = t.length >= 19 ? t.slice(11, 19) : '';
     const stravaId = a.strava_id || null;
     return {
-      date: t.slice(0, 10),
-      startTime: t.length >= 19 ? t.slice(11, 19) : '',
+      date,
+      startTime,
       sport: a.type,
       name: a.name || '',
       distanceKm: Math.round(((a.distance || 0) / 1000) * 100) / 100,
       durationSec: Math.round(a.moving_time || 0),
-      elevationGain: a.total_elevation_gain ?? null,
-      load: a.icu_training_load ?? null,
-      avgPower: a.icu_average_watts ?? null,
-      url: stravaId ? 'https://www.strava.com/activities/' + stravaId : ''
+      elevationGain: a.total_elevation_gain != null ? Math.round(a.total_elevation_gain) : null,
+      load: a.icu_training_load != null ? Math.round(a.icu_training_load) : null,
+      avgPower: a.icu_average_watts != null ? Math.round(a.icu_average_watts) : null,
+      url: stravaId
+        ? 'https://www.strava.com/activities/' + stravaId
+        : (oldUrls.get(date + ' ' + startTime) || oldUrls.get(date) || '')
     };
   })
   .filter(a => a.date && (a.distanceKm > 0 || a.durationSec > 0))
@@ -76,7 +89,7 @@ const activities = (Array.isArray(list) ? list : [])
 
 const payload = {
   updated: new Date().toISOString(),
-  source: 'intervals-icycles',
+  source: 'intervals-api',
   count: activities.length,
   activities
 };
@@ -89,5 +102,5 @@ if (out === html) {
   console.log('页面没有变化');
 } else {
   fs.writeFileSync(FILE, out, 'utf8');
-  console.log('已写入 ' + activities.length + ' 条骑行记录，最早 ' + (activities[activities.length - 1]?.date || '-') + '，最新 ' + (activities[0]?.date || '-'));
+  console.log('已写入 ' + activities.length + ' 条骑行记录，带爬升 ' + activities.filter(a => a.elevationGain != null).length + ' 条');
 }
