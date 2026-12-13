@@ -842,7 +842,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       ['骑行台', 'Cycplus R200', '室内训练主力，Zwift / MyWhoosh 双开。'],
       ['车辆', '公路车 + 骑行台车', '户外长距离与室内训练分开记录。'],
       ['场地', '克拉玛依周边', '日常环线 + 周末长距离（乌尔禾、胡杨河一线）。'],
-      ['数据源', 'Strava API', '只同步骑行类活动，距离、时长、均速、爬升；健康类数据一概不取。']
+      ['数据源', 'Strava → Intervals.icu', '自动同步只读活动数据：距离、时长、爬升、训练负荷；体重、睡眠、HRV 等健康数据完全不取。']
     ];
     $('#gear-list').innerHTML = items.map(i =>
       '<div class="gear-item"><h3>' + i[0] + ' <span>· ' + i[1] + '</span></h3><p>' + i[2] + '</p></div>'
@@ -901,7 +901,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     renderGear();
     drawShare();
 
-    $('#foot-left').textContent = '数据来自 Strava · 静态站，无后端';
+    $('#foot-left').textContent = '数据来自 Strava，经 Intervals.icu 同步 · 只取骑行活动';
     $('#foot-right').textContent = '更新于 ' + last.replace(/-/g, '.') + ' · ' + ACT.length + ' 条记录';
     $('#share-hint').textContent = '点上面的按钮保存，或长按图片另存。';
   })();
