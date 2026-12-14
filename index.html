@@ -843,9 +843,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     stats.forEach((s, i) => {
       const x = M + i * ((W - M * 2) / 3);
       ctx.fillStyle = DIM; ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.fillText(s[0], x, 500);
-      ctx.fillStyle = INK; ctx.font = '700 40px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.fillText(s[1], x, 550);
+      ctx.fillText(s[0], x, 496);
+      ctx.fillStyle = INK; ctx.font = '700 54px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(s[1], x, 560);
     });
 
     // 去过的地方（地图）
@@ -857,7 +857,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       ctx.textAlign = 'left';
       ctx.fillStyle = DIM; ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
       ctx.fillText('今年骑过 ' + GEO.cities.length + ' 个地方', M, 608);
-      drawShareMap(ctx, M, 650, W - M * 2, 926, 1.2);
+      drawShareMap(ctx, M, 650, W - M * 2, 960, 1.2);
     }
 
     // 户外骑行 / Zwift骑行 对照
@@ -866,29 +866,29 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       ['Zwift骑行', '#7e7e7e', sumBy(shareVir, a => a.distanceKm), sumBy(shareVir, a => a.durationSec), shareVir.length]
     ];
     // 两行的明细统一左对齐到同一列，列位置按最长标签实测宽度算，避免「Zwift骑行」压到数字上
-    ctx.font = '600 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.font = '600 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
     const cmpLabelW = Math.max.apply(null, cmp.map(r => ctx.measureText(r[0]).width));
     const cmpDetailX = Math.max(M + 150, M + 24 + cmpLabelW + 18);
     cmp.forEach((r, i) => {
-      const y = 1646 + i * 44;
+      const y = 1668 + i * 52;
       ctx.fillStyle = r[1]; ctx.fillRect(M, y - 15, 10, 10);
       ctx.textAlign = 'left'; ctx.fillStyle = INK;
-      ctx.font = '600 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.font = '600 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
       ctx.fillText(r[0], M + 24, y);
-      ctx.fillStyle = DIM; ctx.font = '500 25px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillStyle = DIM; ctx.font = '500 28px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
       ctx.fillText(fmtInt(r[2]) + ' km · ' + fmtDur(r[3]) + ' 小时 · ' + r[4] + ' 次', cmpDetailX, y);
     });
 
     // 底部
     const long = best(YEAR_ACT, 'distanceKm');
     ctx.strokeStyle = '#333'; ctx.beginPath();
-    ctx.moveTo(M, 1748); ctx.lineTo(W - M, 1748); ctx.stroke();
+    ctx.moveTo(M, 1780); ctx.lineTo(W - M, 1780); ctx.stroke();
     ctx.textAlign = 'left'; ctx.fillStyle = INK;
-    ctx.font = '600 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('最远一次 ' + (long ? fmtKm1(long.distanceKm) + ' km · ' + long.date.replace(/-/g, '.') : '—'), M, 1810);
+    ctx.font = '600 32px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('最远一次 ' + (long ? fmtKm1(long.distanceKm) + ' km · ' + long.date.replace(/-/g, '.') : '—'), M, 1840);
     ctx.textAlign = 'right'; ctx.fillStyle = DIM;
-    ctx.font = '500 22px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('XIAOKE.CYCLIST', W - M, 1810);
+    ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('XIAOKE.CYCLIST', W - M, 1840);
     ctx.textAlign = 'left';
   }
 
