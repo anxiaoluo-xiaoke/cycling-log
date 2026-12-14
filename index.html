@@ -269,7 +269,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
 <main class="wrap" id="top">
 
   <section class="hero">
-    <h1 id="hero-title">小可 <span>@克拉玛依</span></h1>
+    <h1 id="hero-title">小可</h1>
     <div class="hero-meta">
       <span id="hero-scope"></span>
       <a id="hero-strava" href="https://www.strava.com/athlete/training" target="_blank" rel="noopener noreferrer">在 Strava 查看 ↗</a>
@@ -486,9 +486,12 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
 
   function renderHero() {
     $('#hero-scope').textContent = YEAR + ' 年 · ' + TOT.count + ' 次出发 · ' + TOT.days + ' 天有记录';
+    const outdoor = sum(YEAR_ACT.filter(a => a.sport !== 'VirtualRide'));
+    const indoor = sum(YEAR_ACT.filter(a => a.sport === 'VirtualRide'));
     $('#hero-line').innerHTML =
       '一年 <b>' + fmtInt(TOT.distance) + ' km</b>，<b>' + fmtDur(TOT.duration) + '</b> 小时的车轮时间，' +
-      '平均每周 <b>' + N1.format(TOT.count / 52) + '</b> 次，单次 <b>' + fmtKm1(TOT.distance / Math.max(1, TOT.count)) + ' km</b>。';
+      '户外骑行 <b>' + fmtInt(outdoor.distance) + ' km</b> · <b>' + fmtDur(outdoor.duration) + ' 小时</b>，' +
+      '骑行台 <b>' + fmtInt(indoor.distance) + ' km</b> · <b>' + fmtDur(indoor.duration) + ' 小时</b>。';
     if (first && last) $('#hero-scope').textContent = YEAR + ' 年 · ' + first.replace(/-/g, '.') + ' — ' + last.replace(/-/g, '.') + ' · ' + TOT.count + ' 次出发';
   }
 
