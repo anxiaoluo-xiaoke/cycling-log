@@ -418,10 +418,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
   <section class="section" id="share">
     <div class="section-head">
       <h2><span class="section-number">07</span><span>分享卡片</span></h2>
-      <span class="section-note">1080 × 1440 PNG</span>
+      <span class="section-note">1080 × 1920 PNG（9:16 手机全屏）</span>
     </div>
     <div class="share">
-      <canvas class="share-canvas" id="share-canvas" width="1080" height="1440"></canvas>
+      <canvas class="share-canvas" id="share-canvas" width="1080" height="1920"></canvas>
       <div class="share-side">
         <p>把这一年的总量、月度和纪录，画成一张可以直接发出去的图。数据全部在本机计算，不上传。</p>
         <div><button class="btn btn-solid" type="button" id="share-save">保存图片</button></div>
@@ -857,7 +857,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       ctx.textAlign = 'left';
       ctx.fillStyle = DIM; ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
       ctx.fillText('今年骑过 ' + GEO.cities.length + ' 个地方', M, 608);
-      drawShareMap(ctx, M, 620, W - M * 2, 532, 1.22);
+      drawShareMap(ctx, M, 650, W - M * 2, 926, 1.2);
     }
 
     // 户外骑行 / Zwift骑行 对照
@@ -870,7 +870,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     const cmpLabelW = Math.max.apply(null, cmp.map(r => ctx.measureText(r[0]).width));
     const cmpDetailX = Math.max(M + 150, M + 24 + cmpLabelW + 18);
     cmp.forEach((r, i) => {
-      const y = 1198 + i * 38;
+      const y = 1646 + i * 44;
       ctx.fillStyle = r[1]; ctx.fillRect(M, y - 15, 10, 10);
       ctx.textAlign = 'left'; ctx.fillStyle = INK;
       ctx.font = '600 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
@@ -882,13 +882,13 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     // 底部
     const long = best(YEAR_ACT, 'distanceKm');
     ctx.strokeStyle = '#333'; ctx.beginPath();
-    ctx.moveTo(M, 1272); ctx.lineTo(W - M, 1272); ctx.stroke();
+    ctx.moveTo(M, 1748); ctx.lineTo(W - M, 1748); ctx.stroke();
     ctx.textAlign = 'left'; ctx.fillStyle = INK;
     ctx.font = '600 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('最远一次 ' + (long ? fmtKm1(long.distanceKm) + ' km · ' + long.date.replace(/-/g, '.') : '—'), M, 1324);
+    ctx.fillText('最远一次 ' + (long ? fmtKm1(long.distanceKm) + ' km · ' + long.date.replace(/-/g, '.') : '—'), M, 1810);
     ctx.textAlign = 'right'; ctx.fillStyle = DIM;
     ctx.font = '500 22px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('XIAOKE.CYCLIST', W - M, 1324);
+    ctx.fillText('XIAOKE.CYCLIST', W - M, 1810);
     ctx.textAlign = 'left';
   }
 
@@ -924,8 +924,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
 
     oc.globalCompositeOperation = 'destination-in';
     const R = areaH * 0.52;
+    // 横向拉伸上限按画布宽度反算，保证羽化在到达画布边缘前就淡到 0，避免出现直边
+    const maskSX = Math.min(1.45, (areaW * 0.46) / R);
     oc.save();
-    oc.translate(areaW / 2, areaH / 2); oc.scale(1.45, 1);
+    oc.translate(areaW / 2, areaH / 2); oc.scale(maskSX, 1);
     const mask = oc.createRadialGradient(0, 0, R * 0.58, 0, 0, R);
     mask.addColorStop(0, 'rgba(0,0,0,1)');
     mask.addColorStop(0.72, 'rgba(0,0,0,0.88)');
@@ -974,7 +976,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       a.href = url; a.download = '运动日志-' + YEAR + '.png';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      $('#share-hint').textContent = '已保存 1080 × 1440 PNG';
+      $('#share-hint').textContent = '已保存 1080 × 1920 PNG';
     }, 'image/png');
   });
 
