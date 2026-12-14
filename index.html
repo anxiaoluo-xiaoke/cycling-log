@@ -150,10 +150,7 @@ table.log a:hover{color:var(--accent-soft)}
 .cal-months span{white-space:nowrap;overflow:hidden}
 .cal-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;min-width:760px}
 .cal-grid i{display:block;aspect-ratio:1/1;border-radius:2px;background:#232323}
-.cal-grid i.l1{background:rgba(252,76,2,.22)}
-.cal-grid i.l2{background:rgba(252,76,2,.42)}
-.cal-grid i.l3{background:rgba(252,76,2,.68)}
-.cal-grid i.l4{background:var(--accent)}
+.cal-grid i.on{background:var(--accent)}
 .cal-legend{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:11.5px;color:var(--dim);flex-wrap:wrap}
 .cal-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
 
@@ -375,8 +372,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       <div class="cal-months" id="cal-months"></div>
       <div class="cal-grid" id="cal-grid"></div>
       <div class="cal-legend">
-        <span>少</span><i style="background:#232323"></i><i style="background:rgba(252,76,2,.22)"></i><i style="background:rgba(252,76,2,.42)"></i><i style="background:rgba(252,76,2,.68)"></i><i style="background:var(--accent)"></i><span>多</span>
-        <span style="margin-left:auto">单位：单日总距离</span>
+        <i style="background:var(--accent)"></i><span>有骑行</span>
+        <i style="background:#232323"></i><span>没有记录</span>
       </div>
     </div>
   </section>
@@ -702,7 +699,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       if (!d) return '<i style="background:transparent"></i>';
       const key = iso(d);
       const v = byDay.get(key) || 0;
-      return '<i class="l' + level(v) + '" title="' + key + ' · ' + (v ? fmtKm1(v) + ' km' : '没有记录') + '"></i>';
+      return '<i class="' + (v ? 'on' : '') + '" title="' + key + ' · ' + (v ? '有骑行' : '没有记录') + '"></i>';
     }).join('');
 
     // 月份标签：每月 1 日所在列
