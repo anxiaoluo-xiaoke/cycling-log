@@ -949,6 +949,18 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     // 趋势指标：无负荷按钮，始终用爬升
 
 
+    // 默认档位：本周有记录就用本周，否则退回本月
+    (function pickRange() {
+      const inRange = m => {
+        const b = rangeBounds(m);
+        return ACT.some(a => a.day >= b.start && a.day <= b.end);
+      };
+      if (!inRange('week') && inRange('month')) {
+        range = 'month';
+        $$('.seg [data-range]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.range === 'month')));
+      }
+    })();
+
     renderHero();
     renderPhotos();
     renderSummary();
