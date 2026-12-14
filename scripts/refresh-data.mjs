@@ -3,7 +3,8 @@
 // 边界（重要）：
 //   只调用一个接口：GET /api/v1/athlete/{id}/activities
 //   不调用 /wellness（体重、睡眠、HRV、静息心率等）、不调 /health、不调设备或体测接口
-//   写入页面的字段只有：日期、开始时间、运动类型、名称、地名、距离、时长、爬升、训练负荷、平均功率、Strava 链接
+//   写入页面的字段只有：日期、开始时间、运动类型、名称、地名、距离、时长、爬升、Strava 链接
+//   心率与功率（含平均功率、NP、FTP、训练负荷）一律不写入页面，见下方 PRIVATE_FIELDS
 //   活动类型只保留骑行类
 import fs from 'node:fs';
 
@@ -12,6 +13,10 @@ const ATHLETE_ENV = (process.env.INTERVALS_ATHLETE_ID || '').trim();
 const TYPES = new Set(['Ride', 'VirtualRide', 'EBikeRide', 'GravelRide', 'MountainBikeRide']);
 const FILE = 'index.html';
 const BASE = 'https://intervals.icu/api/v1';
+
+// 隐私字段：心率、功率相关一律不写入公开页面
+const PRIVATE_FIELDS = ['avgPower', 'avgWatts', 'np', 'ftp', 'watts', 'power', 'load',
+  'avgHr', 'maxHr', 'hr', 'averageHeartrate', 'maxHeartrate', 'heartrate'];
 
 if (!KEY) {
   console.log('未配置 INTERVALS_API_KEY，跳过本次同步。');
@@ -83,13 +88,16 @@ const activities = (Array.isArray(list) ? list : [])
       distanceKm: Math.round(((a.distance || 0) / 1000) * 100) / 100,
       durationSec: Math.round(a.moving_time || 0),
       elevationGain: a.total_elevation_gain != null ? Math.round(a.total_elevation_gain) : null,
-      load: a.icu_training_load != null ? Math.round(a.icu_training_load) : null,
-      avgPower: a.icu_average_watts != null ? Math.round(a.icu_average_watts) : null,
       url: stravaId ? 'https://www.strava.com/activities/' + stravaId : (oldUrls.get(k) || oldUrls.get(date) || '')
     };
   })
   .filter(a => a.date && (a.distanceKm > 0 || a.durationSec > 0))
-  .sort((x, y) => (y.date + y.startTime).localeCompare(x.date + x.startTime));
+  .sort((x, y) => (y.date + y.startTime).localeCompare(x.date + x.startTime))
+  .map(a => {
+    // 兜底：即使上游或后续改动带回了私有字段，也不让它们进页面
+    PRIVATE_FIELDS.forEach(k => { if (k in a) delete a[k]; });
+    return a;
+  });
 
 const payload = {
   updated: new Date().toISOString(),
@@ -106,5 +114,5 @@ if (out === html) {
   console.log('页面没有变化');
 } else {
   fs.writeFileSync(FILE, out, 'utf8');
-  console.log('已写入 ' + activities.length + ' 条骑行记录，带爬升 ' + activities.filter(a => a.elevationGain != null).length + ' 条，带地名 ' + activities.filter(a => a.place).length + ' 条');
+  console.log('已写入 ' + activities.length + ' 条骑行记录，带爬升 ' + activities.filter(a => a.elevationGain != null).length + ' 条，带地名 ' + activities.filter(a => a.place).length + ' 条（心率/功率已剔除）');
 }
