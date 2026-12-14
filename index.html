@@ -842,36 +842,104 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       ctx.fillText(s[1], x, 550);
     });
 
-    // 月度柱
-    const months = monthAgg();
-    const vals = months.map(m => m.distance);
-    const mx = Math.max.apply(null, vals.concat([1]));
-    const barTop = 700, barH = 380, gap = 22;
-    const barW = (W - M * 2 - gap * 11) / 12;
-    ctx.fillStyle = DIM; ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('每月距离', M, barTop - 30);
-    vals.forEach((v, i) => {
-      const x = M + i * (barW + gap);
-      const h = Math.max(6, (v / mx) * barH);
-      ctx.fillStyle = v === mx ? ACC : '#333';
-      ctx.fillRect(x, barTop + barH - h, barW, h);
-      ctx.fillStyle = DIM; ctx.font = '500 20px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(String(i + 1), x + barW / 2, barTop + barH + 34);
+    // 去过的地方（地图）
+    const shareOut = YEAR_ACT.filter(a => a.sport !== 'VirtualRide');
+    const shareVir = YEAR_ACT.filter(a => a.sport === 'VirtualRide');
+    const sumBy = (arr, f) => arr.reduce((t, a) => t + (f(a) || 0), 0);
+
+    if (GEO && GEO.cities && GEO.cities.length) {
       ctx.textAlign = 'left';
+      ctx.fillStyle = DIM; ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText('今年骑过 ' + GEO.cities.length + ' 座城市', M, 608);
+      drawShareMap(ctx, M, 620, W - M * 2, 532, 1.22);
+    }
+
+    // 户外 / Zwift 对照
+    const cmp = [
+      ['户外', ACC, sumBy(shareOut, a => a.distanceKm), sumBy(shareOut, a => a.durationSec), shareOut.length],
+      ['Zwift', '#7e7e7e', sumBy(shareVir, a => a.distanceKm), sumBy(shareVir, a => a.durationSec), shareVir.length]
+    ];
+    cmp.forEach((r, i) => {
+      const y = 1198 + i * 38;
+      ctx.fillStyle = r[1]; ctx.fillRect(M, y - 15, 10, 10);
+      ctx.textAlign = 'left'; ctx.fillStyle = INK;
+      ctx.font = '600 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(r[0], M + 24, y);
+      ctx.fillStyle = DIM; ctx.font = '500 25px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(fmtInt(r[2]) + ' km · ' + fmtDur(r[3]) + ' 小时 · ' + r[4] + ' 次', M + 150, y);
     });
 
     // 底部
     const long = best(YEAR_ACT, 'distanceKm');
     ctx.strokeStyle = '#333'; ctx.beginPath();
-    ctx.moveTo(M, H - 210); ctx.lineTo(W - M, H - 210); ctx.stroke();
-    ctx.fillStyle = INK; ctx.font = '600 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('最远一次 ' + (long ? fmtKm(long.distanceKm) + ' km · ' + long.date.replace(/-/g, '.') : '—'), M, H - 156);
-    ctx.fillStyle = DIM; ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('最长连续 ' + streak().days + ' 天 · 单次平均 ' + fmtKm1(TOT.distance / Math.max(1, TOT.count)) + ' km', M, H - 116);
-    ctx.textAlign = 'right';
-    ctx.fillText('XIAOKE.CYCLIST', W - M, H - 116);
+    ctx.moveTo(M, 1272); ctx.lineTo(W - M, 1272); ctx.stroke();
+    ctx.textAlign = 'left'; ctx.fillStyle = INK;
+    ctx.font = '600 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('最远一次 ' + (long ? fmtKm1(long.distanceKm) + ' km · 爬升 ' + fmtInt(long.elevationGain) + ' m · ' + long.date.replace(/-/g, '.') : '—'), M, 1324);
+    ctx.textAlign = 'right'; ctx.fillStyle = DIM;
+    ctx.font = '500 22px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('XIAOKE.CYCLIST', W - M, 1324);
     ctx.textAlign = 'left';
+  }
+
+  // 分享卡片：新疆地图（离屏渲染 + 径向柔化）
+  const SHARE_COFF = {
+    '克拉玛依': [16, -14, 'left'], '托里': [-14, -12, 'right'], '乌苏': [-14, -12, 'right'],
+    '沙湾': [14, 20, 'left'], '博乐': [-14, 2, 'right'], '尼勒克': [14, 10, 'left'], '昭苏': [-14, 20, 'right']
+  };
+
+  function drawShareMap(ctx, areaX, areaY, areaW, areaH, padf) {
+    const BG = '#131313', INK = '#f5f5f5', ACC = '#fc4c02';
+    const cities = GEO.cities;
+    const xs = cities.map(o => o.x), ys = cities.map(o => o.y);
+    const minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs);
+    const miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+    const s = Math.min(areaW / ((maxx - minx) * padf), areaH / ((maxy - miny) * padf));
+    const cx0 = (minx + maxx) / 2, cy0 = (miny + maxy) / 2;
+    const ox = areaX + areaW / 2 - cx0 * s, oy = areaY + areaH / 2 - cy0 * s;
+
+    const off = document.createElement('canvas');
+    off.width = areaW; off.height = areaH;
+    const oc = off.getContext('2d');
+    oc.save();
+    oc.translate(-areaX, -areaY); oc.translate(ox, oy); oc.scale(s, s);
+    GEO.provs.forEach(p => {
+      const P = new Path2D(p.d);
+      oc.fillStyle = 'rgba(255,255,255,0.045)'; oc.fill(P);
+      oc.strokeStyle = 'rgba(255,255,255,0.19)'; oc.lineWidth = 1.1 / s; oc.stroke(P);
+    });
+    oc.restore();
+
+    oc.globalCompositeOperation = 'destination-in';
+    const R = areaH * 0.52;
+    oc.save();
+    oc.translate(areaW / 2, areaH / 2); oc.scale(1.45, 1);
+    const mask = oc.createRadialGradient(0, 0, R * 0.58, 0, 0, R);
+    mask.addColorStop(0, 'rgba(0,0,0,1)');
+    mask.addColorStop(0.72, 'rgba(0,0,0,0.88)');
+    mask.addColorStop(1, 'rgba(0,0,0,0)');
+    oc.fillStyle = mask;
+    oc.fillRect(-areaW * 1.2, -areaW * 1.2, areaW * 2.4, areaW * 2.4);
+    oc.restore();
+    oc.globalCompositeOperation = 'source-over';
+
+    ctx.drawImage(off, areaX, areaY);
+
+    cities.forEach(o => {
+      const X = ox + o.x * s, Y = oy + o.y * s;
+      ctx.beginPath();
+      ctx.arc(X, Y, 8 + Math.min(8, Math.log(o.c + 1) * 2.6), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(252,76,2,0.18)'; ctx.fill();
+      ctx.beginPath();
+      ctx.arc(X, Y, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = ACC; ctx.fill();
+      const off2 = SHARE_COFF[o.n] || [12, -12, 'left'];
+      ctx.textAlign = off2[2] === 'right' ? 'right' : 'left';
+      ctx.font = '600 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.lineWidth = 5; ctx.strokeStyle = BG;
+      ctx.strokeText(o.n, X + off2[0], Y + off2[1]);
+      ctx.fillStyle = INK; ctx.fillText(o.n, X + off2[0], Y + off2[1]);
+    });
   }
 
   function streak() {
