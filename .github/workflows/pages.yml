@@ -3,6 +3,11 @@ name: deploy-pages
 on:
   push:
     branches: [main]
+  # 自动刷新（refresh-data）是机器人账号提交的，不会触发 push 事件，
+  # 所以改为等它跑完后直接部署一次，保证新骑行数据能自动上线
+  workflow_run:
+    workflows: [refresh-data]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -16,12 +21,15 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: 启用并配置 Pages
         uses: actions/configure-pages@v5
         with:
