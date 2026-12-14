@@ -285,7 +285,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       <a href="#recent">记录</a>
       <a href="#history">历史</a>
       <a href="#calendar">日历</a>
-      <a href="#cities">城市</a>
+      <a href="#cities">地方</a>
       <a href="#trends">趋势</a>
       <a href="#bests">最佳</a>
       <a href="#share">分享</a>
@@ -380,11 +380,11 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
 
   <section class="section" id="cities">
     <div class="section-head">
-      <h2><span class="section-number">04</span><span>走过的城市</span></h2>
+      <h2><span class="section-number">04</span><span>骑到过的地方</span></h2>
     </div>
     <div class="geo">
       <div>
-        <div class="geo-num" id="city-num">—<small>座城市</small></div>
+        <div class="geo-num" id="city-num">—<small>个地方</small></div>
         <div class="geo-list" id="city-list"></div>
       </div>
       <div id="city-map"></div>
@@ -851,7 +851,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     if (GEO && GEO.cities && GEO.cities.length) {
       ctx.textAlign = 'left';
       ctx.fillStyle = DIM; ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.fillText('今年骑过 ' + GEO.cities.length + ' 座城市', M, 608);
+      ctx.fillText('今年骑过 ' + GEO.cities.length + ' 个地方', M, 608);
       drawShareMap(ctx, M, 620, W - M * 2, 532, 1.22);
     }
 
@@ -1089,10 +1089,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     const host = $('#city-map');
     if (!host || !GEO) return;
     const { mw, mh, provs, cities } = GEO;
-    $('#city-num').innerHTML = cities.length + '<small>座城市</small>';
+    $('#city-num').innerHTML = cities.length + '<small>个地方</small>';
     $('#city-list').innerHTML = cities.map(c => '<span>' + c.n + '</span>').join('');
 
-    let s = '<svg class="cnmap" viewBox="0 0 ' + mw + ' ' + mh + '" role="img" aria-label="新疆地图，标出今年骑行到过的城市">';
+    let s = '<svg class="cnmap" viewBox="0 0 ' + mw + ' ' + mh + '" role="img" aria-label="新疆地图，标出今年骑行到过的地方">';
     s += '<g>' + provs.map(p => '<path d="' + p.d + '"></path>').join('') + '</g>';
     cities.forEach(c => {
       const r = 4.5 + Math.min(3.2, Math.log(c.c + 1) * 0.9);
