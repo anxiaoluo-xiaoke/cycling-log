@@ -1,6 +1,7 @@
 // 把 Strava 官方导出包里的 activities.csv 转成页面数据
 // Strava API 只给订阅者用，免费账号走这个路子：设置 -> 下载你的账户 -> 导出包 -> 解压拿 activities.csv
 // 用法：node scripts/from-strava-csv.mjs activities.csv index.html
+// 隐私：心率、功率（含 Relative Effort 训练负荷）不写入页面
 import fs from 'node:fs';
 
 const csvPath = process.argv[2] || 'activities.csv';
@@ -74,9 +75,7 @@ const C = {
   dist: idx(['Distance']),
   moving: idx(['Moving Time']),
   elapsed: idx(['Elapsed Time']),
-  elev: idx(['Elevation Gain']),
-  effort: idx(['Relative Effort']),
-  power: idx(['Average Watts'])
+  elev: idx(['Elevation Gain'])
 };
 if (C.date < 0 || C.type < 0) {
   console.error('认不出 CSV 表头，请确认是 Strava 导出的 activities.csv');
@@ -117,8 +116,6 @@ for (let r = 1; r < rows.length; r++) {
     distanceKm: Math.round(dist * 100) / 100,
     durationSec: Math.round(duration),
     elevationGain: C.elev >= 0 ? num(row[C.elev]) : null,
-    load: C.effort >= 0 ? num(row[C.effort]) : null,
-    avgPower: C.power >= 0 ? num(row[C.power]) : null,
     url: id ? 'https://www.strava.com/activities/' + id : ''
   });
 }
