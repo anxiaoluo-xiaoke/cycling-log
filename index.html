@@ -288,8 +288,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
   <section class="summary" aria-label="近期运动摘要">
     <div class="summary-bar">
       <div class="seg" role="group" aria-label="切换统计范围">
-        <button type="button" data-range="rolling" aria-pressed="true">最近 7 天</button>
-        <button type="button" data-range="week" aria-pressed="false">本周</button>
+        <button type="button" data-range="week" aria-pressed="true">本周</button>
+        <button type="button" data-range="month" aria-pressed="false">本月</button>
       </div>
       <span class="summary-period" id="summary-period"></span>
     </div>
@@ -298,7 +298,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
 
   <section class="section" id="recent">
     <div class="section-head">
-      <h2><span class="section-number">01</span><span id="recent-title">最近一周</span></h2>
+      <h2><span class="section-number">01</span><span id="recent-title">本周</span></h2>
       <span class="section-note" id="recent-note"></span>
     </div>
     <div class="cards" id="recent-cards"></div>
@@ -358,7 +358,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
         <button type="button" data-metric="distance" aria-pressed="true">距离</button>
         <button type="button" data-metric="duration" aria-pressed="false">时长</button>
         <button type="button" data-metric="count" aria-pressed="false">次数</button>
-        <button type="button" data-metric="load" aria-pressed="false">负荷</button>
+        <button type="button" data-metric="elev" aria-pressed="false">爬升</button>
       </div>
     </div>
     <div class="chart">
@@ -493,7 +493,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
   }
 
   // ---------- 近期摘要 ----------
-  let range = 'rolling';
+  let range = 'week';
 
   function rangeBounds(mode) {
     const today = new Date();
@@ -503,7 +503,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       const start = new Date(end); start.setDate(end.getDate() - dow);
       return { start, end };
     }
-    const start = new Date(end); start.setDate(end.getDate() - 6);
+    const start = new Date(end.getFullYear(), end.getMonth(), 1);
     return { start, end };
   }
 
@@ -512,22 +512,17 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     const list = ACT.filter(a => a.day >= b.start && a.day <= b.end);
     const s = sum(list);
     $('#summary-period').textContent = iso(b.start).replace(/-/g, '.') + ' — ' + iso(b.end).replace(/-/g, '.');
-    const sideValue = SIDE_KEY === 'load'
-      ? [fmtInt(s.load), '']
-      : SIDE_KEY === 'elev'
-        ? [fmtInt(list.reduce((t, a) => t + (a.elevationGain || 0), 0)), 'm']
-        : null;
     const cells = [
       ['运动次数', fmtInt(s.count), '次'],
       ['累计距离', fmtKm(s.distance), 'km'],
-      ['运动时长', fmtDur(s.duration), '']
+      ['运动时长', fmtDur(s.duration), ''],
+      ['累计爬升', fmtInt(list.reduce((t, a) => t + (a.elevationGain || 0), 0)), 'm'],
+      ['活跃天数', fmtInt(s.days), '天']
     ];
-    if (sideValue) cells.push([SIDE_LABEL, sideValue[0], sideValue[1]]);
-    cells.push(['活跃天数', fmtInt(s.days), '天']);
     $('#summary-stats').innerHTML = cells.map(c =>
       '<div><dt>' + c[0] + '</dt><dd class="num">' + c[1] + (c[2] ? '<small>' + c[2] + '</small>' : '') + '</dd></div>'
     ).join('');
-    renderRecent(list, range === 'week' ? '本周' : '最近 7 天');
+    renderRecent(list, range === 'month' ? '本月' : '本周');
   }
 
   // ---------- 近期活动卡 ----------
@@ -537,10 +532,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     const name = (a.name || '').trim();
     const link = a.url ? '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer">' : '<span>';
     const linkEnd = a.url ? ' ↗</a>' : '</span>';
-    const sideVal = SIDE_KEY === 'load' ? a.load : SIDE_KEY === 'elev' ? a.elevationGain : null;
-    const sideBlock = SIDE_KEY
-      ? '<div class="card-load"><b class="num">' + (sideVal != null ? fmtInt(sideVal) : '—') + '</b><i>' + SIDE_LABEL + '</i></div>'
-      : '';
+    const sideVal = a.elevationGain != null ? fmtInt(a.elevationGain) : '—';
     return '<article class="card">' +
       '<div class="card-body">' +
         '<div class="card-top"><span class="sport-dot" aria-hidden="true"></span><span>' + sportLabel(a.sport) + '</span></div>' +
@@ -548,11 +540,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
         '<p class="card-dist num">' + fmtKm(a.distanceKm) + '<small>km</small></p>' +
         '<div class="card-meta">' +
           '<span class="num">' + fmtDur(a.durationSec) + '<small>时长</small></span>' +
-          '<span class="num">' + fmtKm1(a.speed) + '<small>km/h</small></span>' +
+          '<span class="num">' + sideVal + '<small>m 爬升</small></span>' +
         '</div>' +
         '<p class="card-day">' + md + ' · ' + dow + ' · ' + link + 'Strava' + linkEnd + '</p>' +
       '</div>' +
-      sideBlock +
     '</article>';
   }
 
@@ -723,8 +714,6 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
   function renderBests() {
     const long = best(YEAR_ACT, 'distanceKm');
     const dur = best(YEAR_ACT, 'durationSec');
-    const fast = YEAR_ACT.filter(a => a.distanceKm >= 10).reduce((b, a) => (!b || a.speed > b.speed ? a : b), null);
-    const load = YEAR_ACT.filter(a => a.load != null).reduce((b, a) => (!b || a.load > b.load ? a : b), null);
     const climb = YEAR_ACT.filter(a => a.elevationGain != null).reduce((b, a) => (!b || a.elevationGain > b.elevationGain ? a : b), null);
 
     const item = (k, v, small, a, extra) => {
@@ -738,12 +727,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     $('#bests-list').innerHTML = [
       item('最远的一次', long ? fmtKm(long.distanceKm) : '—', 'km', long),
       item('最久的一次', dur ? fmtDur(dur.durationSec) : '—', '', dur),
-      item('最快均速', fast ? fmtKm1(fast.speed) : '—', 'km/h', fast, fast ? fmtKm1(fast.distanceKm) + ' km' : ''),
-      HAS_LOAD
-        ? item('单次负荷最高', load ? fmtInt(load.load) : '—', '', load, load ? fmtDurShort(load.durationSec) : '')
-        : HAS_ELEV
-          ? item('单次爬升最多', climb ? fmtInt(climb.elevationGain) : '—', 'm', climb, climb ? fmtKm1(climb.distanceKm) + ' km' : '')
-          : item('单次时长最长', dur ? fmtDurShort(dur.durationSec) : '—', '', dur)
+      item('单次爬升最多', climb ? fmtInt(climb.elevationGain) : '—', 'm', climb, climb ? fmtKm1(climb.distanceKm) + ' km' : ''),
+      item('平均每次', fmtKm1(TOT.count ? TOT.distance / TOT.count : 0), 'km', null)
     ].join('');
     $('#bests-note').textContent = '基于 ' + YEAR_ACT.length + ' 条记录';
   }
@@ -800,9 +785,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       ['出发', fmtInt(TOT.count) + ' 次'],
       ['时长', fmtDur(TOT.duration)],
       ['活跃', TOT.days + ' 天'],
-      SIDE_KEY === 'elev'
-        ? ['爬升', fmtInt(YEAR_ACT.reduce((t, a) => t + (a.elevationGain || 0), 0)) + ' m']
-        : ['负荷', fmtInt(TOT.load)]
+      ['爬升', fmtInt(YEAR_ACT.reduce((t, a) => t + (a.elevationGain || 0), 0)) + ' m']
     ];
     stats.forEach((s, i) => {
       const x = M + i * ((W - M * 2) / 4);
@@ -963,13 +946,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     $('#f-sport').innerHTML = '<option value="">全部运动</option>' +
       sports.map(s => '<option value="' + s + '">' + sportLabel(s) + '</option>').join('');
 
-    // 侧栏指标：优先负荷，其次爬升
-    const sideBtn = $('.seg [data-metric="load"]');
-    if (sideBtn) {
-      if (SIDE_KEY === 'elev') { sideBtn.dataset.metric = 'elev'; sideBtn.textContent = '爬升'; }
-      else if (SIDE_KEY === 'load') { sideBtn.textContent = '负荷'; }
-      else { sideBtn.hidden = true; }
-    }
+    // 趋势指标：无负荷按钮，始终用爬升
 
 
     renderHero();
