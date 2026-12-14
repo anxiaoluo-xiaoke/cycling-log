@@ -1,0 +1,49 @@
+name: patch-hero
+
+on:
+  push:
+    paths:
+      - 'patch-trigger'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 应用文案补丁
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+
+          old1 = '<h1 id="hero-title">小可 <span>@克拉玛依</span></h1>'
+          new1 = '<h1 id="hero-title">小可</h1>'
+          assert old1 in s, 'title not found'
+          s = s.replace(old1, new1)
+
+          old3 = "    $('#hero-scope').textContent = YEAR + ' 年 · ' + TOT.count + ' 次出发 · ' + TOT.days + ' 天有记录';"
+          new3 = old3 + "\n" + "    const outdoor = sum(YEAR_ACT.filter(a => a.sport !== 'VirtualRide'));\n    const indoor = sum(YEAR_ACT.filter(a => a.sport === 'VirtualRide'));"
+          assert old3 in s, 'scope line not found'
+          s = s.replace(old3, new3, 1)
+
+          old2 = "      '平均每周 <b>' + N1.format(TOT.count / 52) + '</b> 次，单次 <b>' + fmtKm1(TOT.distance / Math.max(1, TOT.count)) + ' km</b>。';"
+          new2 = ("      '户外骑行 <b>' + fmtInt(outdoor.distance) + ' km</b> · <b>' + fmtDur(outdoor.duration) + ' 小时</b>，' +\n"
+                  "      '骑行台 <b>' + fmtInt(indoor.distance) + ' km</b> · <b>' + fmtDur(indoor.duration) + ' 小时</b>。';")
+          assert old2 in s, 'hero line not found'
+          s = s.replace(old2, new2, 1)
+
+          io.open(p, 'w', encoding='utf-8', newline='').write(s)
+          print('patched ok')
+          PY
+      - name: 提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "chore: hero 改为小可 + 户外/骑行台分项" || echo "无变更"
+          git push
