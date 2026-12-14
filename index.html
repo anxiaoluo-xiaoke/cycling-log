@@ -158,11 +158,13 @@ table.log a:hover{color:var(--accent-soft)}
 .chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .chart-title{font-size:13px;color:var(--muted)}
 .bars{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end;height:210px;padding-top:20px}
-.bar-col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:6px;position:relative}
+.bar-col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:6px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bar-track{flex:1;display:flex;align-items:flex-end}
 .bar-fill{width:100%;background:#3a3a3a;border-radius:3px 3px 0 0;min-height:3px;transition:background .16s ease}
-.bar-col.is-peak .bar-fill,.bar-col:hover .bar-fill{background:var(--accent)}
+.bar-col.is-peak .bar-fill,.bar-col:hover .bar-fill,.bar-col.is-active .bar-fill{background:var(--accent)}
 .bar-val{position:absolute;left:0;right:0;text-align:center;font-size:10px;color:var(--dim)}
+.bar-col.is-active .bar-val{color:var(--text)}
+#chart-pick{color:var(--accent-soft)}
 .bar-label{font-size:11px;color:var(--dim);text-align:center}
 
 /* ===== 最佳 / 里程碑 ===== */
@@ -206,6 +208,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
   .summary-stats>div:last-child{grid-column:1/-1;border-right:0}
   .bars{height:160px;gap:4px}
   .bar-val{display:none}
+  .bar-col.is-active .bar-val{display:block;font-size:11px}
   .mile{grid-template-columns:1fr auto;row-gap:4px}
   .mile-n{grid-column:1/-1}
   .calendar{padding:14px 12px 12px}
@@ -260,7 +263,6 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       <a href="#calendar">日历</a>
       <a href="#trends">趋势</a>
       <a href="#bests">最佳</a>
-      <a href="#milestones">里程碑</a>
       <a href="#share">分享</a>
     </nav>
   </div>
@@ -362,7 +364,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       </div>
     </div>
     <div class="chart">
-      <div class="chart-head"><span class="chart-title" id="chart-title"></span><span class="chart-title" id="chart-sum"></span></div>
+      <div class="chart-head"><span class="chart-title" id="chart-title"></span><span class="chart-title" id="chart-pick"></span><span class="chart-title" id="chart-sum"></span></div>
       <div class="bars" id="bars"></div>
     </div>
   </section>
@@ -375,17 +377,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     <div class="bests" id="bests-list"></div>
   </section>
 
-  <section class="section" id="milestones">
-    <div class="section-head">
-      <h2><span class="section-number">06</span><span>累计里程碑</span></h2>
-      <span class="section-note">每跨过一档累计距离，记一次</span>
-    </div>
-    <div class="miles" id="miles"></div>
-  </section>
-
   <section class="section" id="share">
     <div class="section-head">
-      <h2><span class="section-number">07</span><span>分享卡片</span></h2>
+      <h2><span class="section-number">06</span><span>分享卡片</span></h2>
       <span class="section-note">1080 × 1440 PNG</span>
     </div>
     <div class="share">
@@ -478,6 +472,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
   const TOT = sum(YEAR_ACT);
   const first = YEAR_ACT.length ? YEAR_ACT[YEAR_ACT.length - 1].date : '';
   const last = YEAR_ACT.length ? YEAR_ACT[0].date : '';
+  // 数据更新日：用当天日期，即使今天还没有骑行记录也照常显示
+  const TODAY = iso(new Date());
   // 有负荷就用负荷，没有就退回爬升（Strava 的相对努力只有戴心率才有）
   const HAS_LOAD = YEAR_ACT.some(a => a.load != null);
   const HAS_ELEV = YEAR_ACT.some(a => a.elevationGain != null);
@@ -492,7 +488,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       '一年 <b>' + fmtInt(TOT.distance) + ' km</b>，<b>' + fmtDur(TOT.duration) + '</b> 小时的车轮时间，' +
       '户外骑行 <b>' + fmtInt(outdoor.distance) + ' km</b> · <b>' + fmtDur(outdoor.duration) + ' 小时</b>，' +
       '骑行台 <b>' + fmtInt(indoor.distance) + ' km</b> · <b>' + fmtDur(indoor.duration) + ' 小时</b>。';
-    if (first && last) $('#hero-scope').textContent = YEAR + ' 年 · ' + first.replace(/-/g, '.') + ' — ' + last.replace(/-/g, '.') + ' · ' + TOT.count + ' 次出发';
+    if (first) $('#hero-scope').textContent = YEAR + ' 年 · ' + first.replace(/-/g, '.') + ' — ' + TODAY.replace(/-/g, '.') + ' · ' + TOT.count + ' 次出发';
   }
 
   // ---------- 近期摘要 ----------
@@ -519,8 +515,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       ['运动次数', fmtInt(s.count), '次'],
       ['累计距离', fmtKm(s.distance), 'km'],
       ['运动时长', fmtDur(s.duration), ''],
-      ['累计爬升', fmtInt(list.reduce((t, a) => t + (a.elevationGain || 0), 0)), 'm'],
-      ['活跃天数', fmtInt(s.days), '天']
+      ['累计爬升', fmtInt(list.reduce((t, a) => t + (a.elevationGain || 0), 0)), 'm']
     ];
     $('#summary-stats').innerHTML = cells.map(c =>
       '<div><dt>' + c[0] + '</dt><dd class="num">' + c[1] + (c[2] ? '<small>' + c[2] + '</small>' : '') + '</dd></div>'
@@ -697,7 +692,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
       const v = vals[i];
       const h = Math.max(2, (v / max) * 100);
       const label = metric === 'duration' ? (v ? Math.round(v / 3600) + 'h' : '') : (v ? fmtInt(v) : '');
-      return '<div class="bar-col' + (i === peak && v ? ' is-peak' : '') + '">' +
+      return '<div class="bar-col' + (i === peak && v ? ' is-peak' : '') + '" data-i="' + i + '" role="button" tabindex="0" aria-label="' + (i + 1) + ' 月 ' + (label || '0') + '">' +
         '<span class="bar-track"><span class="bar-val num" style="bottom:calc(' + h.toFixed(2) + '% + 5px)">' + label + '</span>' +
         '<span class="bar-fill" style="height:' + h.toFixed(2) + '%"></span></span>' +
         '<span class="bar-label">' + (i + 1) + '</span></div>';
@@ -707,6 +702,24 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     const titleMap = { distance: '距离', duration: '时长', count: '次数', load: '训练负荷', elev: '爬升' };
     $('#chart-title').textContent = '每月' + (titleMap[metric] || '距离');
     $('#chart-sum').textContent = '峰值 ' + (peak + 1) + ' 月 ' + show(vals[peak]) + ' ' + unit + ' · 月均 ' + show(vals.reduce((a, b) => a + b, 0) / 12) + ' ' + unit;
+    const pickEl = $('#chart-pick');
+    if (pickEl) pickEl.textContent = '';
+    BAR_VALS = { labels: months.map((m, i) => show(vals[i]) + ' ' + unit), unit };
+  }
+
+  // 点/按月份柱子看具体数值（手机端尤其需要）
+  let BAR_VALS = { labels: [], unit: '' };
+  function pickBar(col) {
+    if (!col) return;
+    const wrap = $('#bars');
+    const cards = Array.prototype.slice.call(wrap.querySelectorAll('.bar-col'));
+    const i = cards.indexOf(col);
+    const on = col.classList.contains('is-active');
+    cards.forEach(c => c.classList.remove('is-active'));
+    const pick = $('#chart-pick');
+    if (on) { if (pick) pick.textContent = ''; return; }
+    col.classList.add('is-active');
+    if (pick) pick.textContent = (i + 1) + ' 月 · ' + (BAR_VALS.labels[i] || '—');
   }
 
   // ---------- 个人最佳 ----------
@@ -730,30 +743,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     $('#bests-list').innerHTML = [
       item('最远的一次', long ? fmtKm(long.distanceKm) : '—', 'km', long),
       item('最久的一次', dur ? fmtDur(dur.durationSec) : '—', '', dur),
-      item('单次爬升最多', climb ? fmtInt(climb.elevationGain) : '—', 'm', climb, climb ? fmtKm1(climb.distanceKm) + ' km' : ''),
-      item('平均每次', fmtKm1(TOT.count ? TOT.distance / TOT.count : 0), 'km', null)
+      item('单次爬升最多', climb ? fmtInt(climb.elevationGain) : '—', 'm', climb, climb ? fmtKm1(climb.distanceKm) + ' km' : '')
     ].join('');
     $('#bests-note').textContent = '基于 ' + YEAR_ACT.length + ' 条记录';
-  }
-
-  // ---------- 里程碑 ----------
-  function renderMiles() {
-    const asc = YEAR_ACT.slice().sort((a, b) => (a.date + (a.startTime || '')).localeCompare(b.date + (b.startTime || '')));
-    let total = 0;
-    const hits = [];
-    let nextMark = 1000;
-    asc.forEach(a => {
-      total += a.distanceKm || 0;
-      while (total >= nextMark) {
-        hits.push({ mark: nextMark, a, total });
-        nextMark += 1000;
-      }
-    });
-    $('#miles').innerHTML = hits.slice(-6).reverse().map(h =>
-      '<div class="mile"><span class="mile-k num">' + fmtInt(h.mark) + ' km</span>' +
-      '<span class="mile-n">' + (h.a.name || sportLabel(h.a.sport)) + '</span>' +
-      '<span class="mile-d num">' + h.a.date.replace(/-/g, '.') + '</span></div>'
-    ).join('') || '<div class="mile"><span class="mile-n">还没有跨过 1,000 km</span></div>';
   }
 
   // ---------- 分享卡片 ----------
@@ -916,6 +908,20 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     });
   });
 
+  // 趋势柱子：点/键盘查看具体数值
+  const barsEl = $('#bars');
+  if (barsEl) {
+    barsEl.addEventListener('click', e => {
+      const col = e.target.closest('.bar-col');
+      if (col) pickBar(col);
+    });
+    barsEl.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const col = e.target.closest('.bar-col');
+      if (col) { e.preventDefault(); pickBar(col); }
+    });
+  }
+
   // 照片墙交互
   const trackEl = $('#pw-track');
   if (trackEl) {
@@ -971,11 +977,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display
     renderCalendar();
     renderBars();
     renderBests();
-    renderMiles();
     drawShare();
 
     $('#foot-left').textContent = '数据来自 Strava';
-    $('#foot-right').textContent = '更新于 ' + last.replace(/-/g, '.') + ' · ' + ACT.length + ' 条记录';
+    $('#foot-right').textContent = '更新于 ' + TODAY.replace(/-/g, '.') + ' · ' + ACT.length + ' 条记录';
     $('#share-hint').textContent = '点上面的按钮保存，或长按图片另存。';
   })();
 })();
