@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - '.github/refresh-trigger'
+      - 'sync-trigger'
 
 permissions:
   contents: write
@@ -38,5 +39,9 @@ jobs:
           else
             git add index.html
             git commit -m "chore(data): 更新骑行数据"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main || true
+              if git push; then echo "pushed"; break; fi
+              echo "push 失败，重试 $i"; sleep 6
+            done
           fi
