@@ -3,8 +3,10 @@ name: deploy-pages
 on:
   push:
     branches: [main]
-  # 自动刷新（refresh-data）是机器人账号提交的，不会触发 push 事件，
-  # 所以改为等它跑完后直接部署一次，保证新骑行数据能自动上线
+    # sync-trigger 推送时 index.html 还没更新，先不部署；交给 sync-page 跑完的 workflow_run
+    paths-ignore:
+      - 'sync-trigger'
+  # 机器人账号提交不会触发 push 事件，改为等 workflow 跑完后部署一次
   workflow_run:
     workflows: [refresh-data, sync-page]
     types: [completed]
@@ -16,8 +18,9 @@ permissions:
   id-token: write
 
 concurrency:
+  # 排队而不是取消：取消进行中的 Pages 部署会让后续部署直接报错
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
