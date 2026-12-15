@@ -324,7 +324,7 @@ html{scroll-behavior:smooth}
     </a>
     <nav class="nav" aria-label="页面导航">
       <a href="#photos">照片</a>
-      <a href="#summary" id="nav-recent">记录</a>
+      <a href="#summary" id="nav-recent">概览</a>
       <a href="#history">历史</a>
       <a href="#calendar">日历</a>
       <a href="#cities">地方</a>
@@ -603,7 +603,7 @@ html{scroll-behavior:smooth}
       '<dd class="hl-km"><b>' + fmtInt(r[1]) + '</b> km</dd>' +
       '<dd class="hl-h"><b>' + fmtDurCN(r[2]) + '</b></dd>'
     ).join('') + '</dl>';
-    if (first) $('#hero-scope').textContent = YEAR + ' 年 · ' + YEAR_START.replace(/-/g, '.') + ' — ' + DATA_DAY.replace(/-/g, '.') + ' · ' + TOT.count + ' 次出发';
+    if (first) $('#hero-scope').textContent = YEAR_START.replace(/-/g, '.') + ' — ' + DATA_DAY.slice(5).replace('-', '.') + ' · ' + TOT.count + ' 次出发';
   }
 
   // ---------- 近期摘要 ----------
