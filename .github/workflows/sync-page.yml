@@ -14,19 +14,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 拉取并提交（防撞车重试）
+      - name: 下载并提交
         run: |
+          set +e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           URL=$(tr -d '\r\n' < sync-trigger)
           echo "src=$URL"
           for i in 1 2 3; do
+            echo "--- try $i"
             git fetch origin main && git reset --hard origin/main
-            curl -fsSL --retry 3 --retry-delay 4 "$URL" -o index.html
-            wc -c index.html
+            if ! curl -fsSL --retry 3 --retry-delay 4 "$URL" -o index.html; then
+              echo "download failed (curl exit $?)"; sleep 8; continue
+            fi
+            echo "downloaded bytes: $(wc -c < index.html)"
             git add index.html
-            git commit -m "chore: 同步页面" || echo "无变更"
-            if git push; then echo "pushed"; exit 0; fi
-            echo "push 被拒，第 $i 次重试"; sleep 8
+            if git diff --cached --quiet; then echo "无变更"; exit 0; fi
+            git commit -m "chore: 同步页面" || true
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            echo "push failed, retry"; sleep 8
           done
-          echo "push 重试均失败"; exit 1
+          echo "sync failed after retries"
+          exit 1
+      - name: 失败留痕
+        if: failure()
+        run: |
+          echo "sync-page failed at $(date -u)" > sync-error.txt
+          git add sync-error.txt
+          git commit -m "chore: sync 失败留痕" || true
+          git push origin HEAD:main || true
