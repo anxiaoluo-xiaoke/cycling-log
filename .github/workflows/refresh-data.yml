@@ -2,8 +2,8 @@ name: refresh-data
 
 on:
   schedule:
-    # 每天 4 次（UTC 02/08/14/20 点，北京时间 10/16/22/04 点）
-    - cron: '17 2,8,14,20 * * *'
+    # 每 2 小时一次（UTC 偶数点的 17 分；避开整点高峰，降低被跳过的概率）
+    - cron: '17 */2 * * *'
   workflow_dispatch:
   push:
     paths:
