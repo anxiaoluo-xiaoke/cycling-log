@@ -12,14 +12,14 @@
 <meta property="og:title" content="小可Cyclist · 2026 骑行年报">
 <meta property="og:description" content="全年里程、爬升、月度趋势、骑行日历和骑到过的地方，一张页面看完这一年。">
 <meta property="og:url" content="https://anxiaoluo-xiaoke.github.io/cycling-log/">
-<meta property="og:image" content="https://aka.doubaocdn.com/s/UOc8txImt7">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://aka.doubaocdn.com/s/s5DZ2B4Omy">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="小可Cyclist · 2026 骑行年报">
 <meta name="twitter:description" content="全年里程、爬升、月度趋势、骑行日历和骑到过的地方，一张页面看完这一年。">
-<meta name="twitter:image" content="https://aka.doubaocdn.com/s/UOc8txImt7">
+<meta name="twitter:image" content="https://aka.doubaocdn.com/s/s5DZ2B4Omy">
 <style>
 :root{
   color-scheme:dark;
@@ -95,6 +95,20 @@ nav.nav a:hover{color:var(--text);background:var(--panel-2)}
 .summary-stats dt{font-size:11.5px;color:var(--dim);letter-spacing:.06em}
 .summary-stats dd{margin-top:6px;font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.02em}
 .summary-stats dd small{font-size:12px;font-weight:500;color:var(--dim);margin-left:3px;letter-spacing:0}
+/* 汇总框内的近期明细（原 01 本周段并入此处） */
+.sum-recent{padding:14px 18px 18px;border-top:1px solid var(--line)}
+.sum-recent-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--dim)}
+.sum-recent-head a{color:var(--muted);text-decoration:none}
+.sum-recent-head a:hover{color:var(--text)}
+.sum-recent .cards{margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.sum-recent .card{background:var(--panel-2)}
+.sum-rows{margin-top:8px;display:flex;flex-direction:column}
+.sum-row{display:grid;grid-template-columns:82px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.055);font-size:13.5px;text-decoration:none}
+.sum-row:first-child{border-top:0}
+.sum-row .d{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px}
+.sum-row .n{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum-row .k{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+.sum-row:hover .n{color:var(--accent-soft)}
 
 /* ===== 区块头 ===== */
 .section{margin-top:58px}
@@ -309,7 +323,7 @@ html{scroll-behavior:smooth}
     </a>
     <nav class="nav" aria-label="页面导航">
       <a href="#photos">照片</a>
-      <a href="#recent">记录</a>
+      <a href="#summary" id="nav-recent">记录</a>
       <a href="#history">历史</a>
       <a href="#calendar">日历</a>
       <a href="#cities">地方</a>
@@ -330,7 +344,7 @@ html{scroll-behavior:smooth}
     <div class="hero-line" id="hero-line"></div>
   </section>
 
-  <section class="summary" aria-label="近期运动摘要">
+  <section class="summary" id="summary" aria-label="近期运动摘要">
     <div class="summary-bar">
       <div class="seg" role="group" aria-label="切换统计范围">
         <button type="button" data-range="week" aria-pressed="true">本周</button>
@@ -339,6 +353,13 @@ html{scroll-behavior:smooth}
       <span class="summary-period" id="summary-period"></span>
     </div>
     <dl class="summary-stats" id="summary-stats"></dl>
+    <div class="sum-recent" id="sum-recent">
+      <div class="sum-recent-head">
+        <span id="recent-note"></span>
+        <a href="#history">全部记录 ↓</a>
+      </div>
+      <div class="sum-rows" id="recent-cards"></div>
+    </div>
   </section>
 
   <section class="pwall" id="photos" aria-label="骑行照片">
@@ -349,17 +370,9 @@ html{scroll-behavior:smooth}
     <div class="pwall-track" id="pw-track"></div>
   </section>
 
-  <section class="section" id="recent">
-    <div class="section-head">
-      <h2><span class="section-number">01</span><span id="recent-title">本周</span></h2>
-      <span class="section-note" id="recent-note"></span>
-    </div>
-    <div class="cards" id="recent-cards"></div>
-  </section>
-
   <section class="section" id="history">
     <div class="section-head">
-      <h2><span class="section-number">02</span><span>全部历史记录</span></h2>
+      <h2><span class="section-number">01</span><span>全部历史记录</span></h2>
       <span class="section-note" id="history-total"></span>
     </div>
     <div class="filters">
@@ -389,7 +402,7 @@ html{scroll-behavior:smooth}
 
   <section class="section" id="calendar">
     <div class="section-head">
-      <h2><span class="section-number">03</span><span>这一年的日历</span></h2>
+      <h2><span class="section-number">02</span><span>这一年的日历</span></h2>
       <span class="section-note" id="cal-note"></span>
     </div>
     <div class="calendar">
@@ -404,7 +417,7 @@ html{scroll-behavior:smooth}
 
   <section class="section" id="cities">
     <div class="section-head">
-      <h2><span class="section-number">04</span><span>骑到过的地方</span></h2>
+      <h2><span class="section-number">03</span><span>骑到过的地方</span></h2>
     </div>
     <div class="geo">
       <div>
@@ -416,7 +429,7 @@ html{scroll-behavior:smooth}
 
   <section class="section" id="trends">
     <div class="section-head">
-      <h2><span class="section-number">05</span><span>十二个月的趋势</span></h2>
+      <h2><span class="section-number">04</span><span>十二个月的趋势</span></h2>
       <div class="seg" role="group" aria-label="切换趋势指标">
         <button type="button" data-metric="distance" aria-pressed="true">距离</button>
         <button type="button" data-metric="duration" aria-pressed="false">时长</button>
@@ -437,7 +450,7 @@ html{scroll-behavior:smooth}
 
   <section class="section" id="share">
     <div class="section-head">
-      <h2><span class="section-number">06</span><span>分享卡片</span></h2>
+      <h2><span class="section-number">05</span><span>分享卡片</span></h2>
       <span class="section-note">适合发朋友圈</span>
     </div>
     <div class="share">
@@ -644,11 +657,23 @@ html{scroll-behavior:smooth}
   }
 
   function renderRecent(list, title) {
-    $('#recent-title').textContent = title;
-    $('#recent-note').textContent = list.length + ' 次运动';
-    $('#recent-cards').innerHTML = list.length
-      ? list.map(cardHTML).join('')
-      : '<p style="color:var(--dim);font-size:13.5px">这段时间没有记录。</p>';
+    const box = $('#sum-recent');
+    if (!list.length) { if (box) box.hidden = true; return; }
+    if (box) box.hidden = false;
+    $('#recent-note').textContent = title + ' · ' + list.length + ' 次运动';
+    // 汇总框里只给最近三条的紧凑行，完整表格在下面的 01
+    $('#recent-cards').innerHTML = list.slice(0, 3).map(a => {
+      const d = a.day;
+      const when = (d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' + WEEK[d.getDay()];
+      const name = a.place || (a.name || '').trim() || sportLabel(a.sport);
+      const tag = a.url ? 'a' : 'div';
+      const href = a.url ? ' href="' + a.url + '" target="_blank" rel="noopener noreferrer"' : '';
+      return '<' + tag + ' class="sum-row"' + href + '>' +
+        '<span class="d">' + when + '</span>' +
+        '<span class="n" title="' + name.replace(/"/g, '&quot;') + '">' + name + '</span>' +
+        '<span class="k num">' + fmtKm(a.distanceKm) + ' km</span>' +
+        '</' + tag + '>';
+    }).join('');
   }
 
   // ---------- 历史 ----------
