@@ -14,20 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 拉取新页面
-        run: |
-          URL=$(tr -d '\r\n' < sync-trigger)
-          echo "src=$URL"
-          curl -fL --retry 3 --retry-delay 4 "$URL" -o index.html
-          wc -c index.html
-      - name: 提交
+      - name: 拉取并提交（防撞车重试）
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git commit -m "chore: 同步页面" || echo "无变更"
+          URL=$(tr -d '\r\n' < sync-trigger)
+          echo "src=$URL"
           for i in 1 2 3; do
-            git pull --rebase --autostash origin main || true
-            if git push; then echo "pushed"; break; fi
-            echo "push 失败，重试 $i"; sleep 6
+            git fetch origin main && git reset --hard origin/main
+            curl -fsSL --retry 3 --retry-delay 4 "$URL" -o index.html
+            wc -c index.html
+            git add index.html
+            git commit -m "chore: 同步页面" || echo "无变更"
+            if git push; then echo "pushed"; exit 0; fi
+            echo "push 被拒，第 $i 次重试"; sleep 8
           done
+          echo "push 重试均失败"; exit 1
