@@ -1,0 +1,25 @@
+name: fix-share-rainbow
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'fix-share-rainbow-trigger'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 分享卡片彩虹竖标
+        run: python3 scripts/fix-share-rainbow.py
+      - name: 提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "chore: 分享卡片标题彩虹竖标" || echo "无变更"
+          git push
