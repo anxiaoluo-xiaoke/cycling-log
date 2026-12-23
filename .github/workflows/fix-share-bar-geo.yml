@@ -1,0 +1,25 @@
+name: fix-share-bar-geo
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'fix-share-bar-geo-trigger'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 分享卡片竖条几何等分
+        run: python3 scripts/fix-share-bar-geo.py
+      - name: 提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "chore: 分享卡片竖条五段等分" || echo "无变更"
+          git push
