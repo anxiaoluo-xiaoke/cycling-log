@@ -2,6 +2,9 @@ name: remove-photos
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'remove-photos-trigger'
 
 permissions:
   contents: write
