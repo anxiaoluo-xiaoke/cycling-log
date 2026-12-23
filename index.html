@@ -357,7 +357,7 @@ html{scroll-behavior:smooth}
 <main class="wrap" id="top">
 
   <section class="hero">
-    <h1 id="hero-title"><span class="hero-rainbow" aria-hidden="true"><svg viewBox="0 0 48 48"><clipPath id="hb-clip"><path d="M15 8 L21 4.5 L24 7 L27 4.5 L33 8 L41 12.5 L36.5 21 L32.5 18 L32.5 41.5 L15.5 41.5 L15.5 18 L11.5 21 L7 12.5 Z"/></clipPath><path d="M15 8 L21 4.5 L24 7 L27 4.5 L33 8 L41 12.5 L36.5 21 L32.5 18 L32.5 41.5 L15.5 41.5 L15.5 18 L11.5 21 L7 12.5 Z" fill="#ffffff"/><g clip-path="url(#hb-clip)"><rect x="0" y="7" width="48" height="7" fill="#0078C8"/><rect x="0" y="14" width="48" height="7" fill="#C8143C"/><rect x="0" y="21" width="48" height="7" fill="#000000"/><rect x="0" y="28" width="48" height="7" fill="#FAE100"/><rect x="0" y="35" width="48" height="7" fill="#32B432"/></g><path d="M21 4.5 L24 8.5 L27 4.5" fill="none" stroke="#131313" stroke-width="1.6" stroke-linejoin="round"/></svg></span>小可</h1>
+    <h1 id="hero-title"><span class="hero-rainbow" aria-hidden="true"><svg viewBox="0 0 48 48"><clipPath id="hb-clip"><path d="M15 8 L21 4.5 L24 7 L27 4.5 L33 8 L41 12.5 L36.5 21 L32.5 18 L32.5 41.5 L15.5 41.5 L15.5 18 L11.5 21 L7 12.5 Z"/></clipPath><path d="M15 8 L21 4.5 L24 7 L27 4.5 L33 8 L41 12.5 L36.5 21 L32.5 18 L32.5 41.5 L15.5 41.5 L15.5 18 L11.5 21 L7 12.5 Z" fill="#ffffff"/><g clip-path="url(#hb-clip)"><rect x="0" y="6.0" width="48" height="6.0" fill="#0078C8"/><rect x="0" y="12.7" width="48" height="6.0" fill="#C8143C"/><rect x="0" y="19.4" width="48" height="6.0" fill="#000000"/><rect x="0" y="26.1" width="48" height="6.0" fill="#FAE100"/><rect x="0" y="32.8" width="48" height="6.0" fill="#32B432"/></g><path d="M21 4.5 L24 8.5 L27 4.5" fill="none" stroke="#131313" stroke-width="1.6" stroke-linejoin="round"/></svg></span>小可</h1>
     <div class="hero-tag">Annual Classification</div>
     <div class="hero-meta">
       <span id="hero-scope"></span>
@@ -948,7 +948,7 @@ html{scroll-behavior:smooth}
       inner = '<path d="' + SHIRT_PATH + '" fill="#ffffff"/>' +
         '<clipPath id="rc-shirt-clip"><path d="' + SHIRT_PATH + '"/></clipPath>' +
         '<g clip-path="url(#rc-shirt-clip)">' +
-        cols.map((c, i) => '<rect x="0" y="' + (7 + i * 7) + '" width="48" height="7" fill="' + c + '"/>').join('') +
+        cols.map((c, i) => '<rect x="0" y="' + (6.0 + i * 6.7).toFixed(1) + '" width="48" height="6.0" fill="' + c + '"/>').join('') +
         '</g>';
     } else if (kind === 'polka') {
       const rows = [11.0, 17.3, 23.6, 29.9, 36.2];
