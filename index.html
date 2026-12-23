@@ -22,6 +22,9 @@
   --bg:#131313;--panel:#1c1c1c;--panel-2:#232323;--line:#353535;
   --text:#f5f5f5;--muted:#b5b5b5;--dim:#7e7e7e;
   --accent:#fc4c02;--accent-soft:#ff8a4c;
+  --gt-giro:#E2558F;--gt-tdf:#F7D117;--gt-vuelta:#E30613;
+  --msr:#2B7FBF;--rvl:#B98A3C;--pr:#8A8A8A;--lbl:#2E7D46;--gdl:#C2621F;
+  --jy-yellow:#F7D117;--jy-green:#1E9E3A;--jy-polka:#E30613;--jy-white:#f5f5f5;
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -44,6 +47,12 @@ header.top{
   position:sticky;top:0;z-index:40;
   background:rgba(19,19,19,.92);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
+}
+header.top::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,
+    var(--gt-giro) 0 16.6%,var(--gt-tdf) 16.6% 33.3%,var(--gt-vuelta) 33.3% 50%,
+    var(--msr) 50% 66.6%,var(--lbl) 66.6% 83.3%,var(--gdl) 83.3% 100%);
 }
 .top-in{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;flex:none}
@@ -76,6 +85,36 @@ nav.nav a:hover{color:var(--text);background:var(--panel-2)}
 .hero-lines dd{margin:0;text-align:right;color:var(--muted);white-space:nowrap}
 .hero-lines .hl-h{color:var(--dim)}
 .hero-line b{color:var(--text);font-weight:700}
+
+/* Hero 领骑衫色带 + 赛事标签 */
+.hero-tag{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:11px;letter-spacing:.18em;color:var(--dim);font-weight:600;text-transform:uppercase}
+#hero-title{display:flex;align-items:center;gap:12px}
+.hero-rainbow svg{width:26px;height:26px;display:block}
+.hero-tag::before{content:"";width:18px;height:2px;background:var(--accent);border-radius:1px}
+.hero-strip{display:flex;gap:3px;margin-top:16px;height:6px;border-radius:3px;overflow:hidden}
+.hero-strip i{flex:1;display:block}
+
+/* ===== 赛事元素 · 三大环赛 / 五大古典赛 ===== */
+.gt-strip{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.gt-tours{display:flex;flex-wrap:wrap;gap:8px 18px}
+.gt-tour{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text)}
+.gt-tour i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.gt-monuments{display:flex;flex-wrap:wrap;gap:8px}
+.gt-mon{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--muted)}
+.gt-mon b{font-size:11px;color:var(--text);letter-spacing:.06em}
+.gt-ico{width:14px;height:14px;flex:none;display:inline-flex}
+.gt-ico svg{width:14px;height:14px;display:block}
+
+/* ===== 年度领骑衫 ===== */
+.jerseys{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:18px}
+.jersey{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 16px 14px}
+.jy-shirt{width:44px;height:44px;margin-bottom:12px;flex:none;display:flex;align-items:center;justify-content:center}
+.jy-shirt svg{width:44px;height:44px;display:block}
+.jy-k{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.jy-en{color:var(--dim);font-size:10px;letter-spacing:.08em;margin-left:4px}
+.jy-v{margin-top:6px;font-size:clamp(22px,2.6vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.jy-v small{font-size:12px;font-weight:500;color:var(--dim);margin-left:3px}
+.jy-m{margin-top:6px;font-size:11.5px;color:var(--dim)}
 
 /* ===== 概览卡 ===== */
 .summary{margin-top:30px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
@@ -111,6 +150,16 @@ nav.nav a:hover{color:var(--text);background:var(--panel-2)}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .section-head h2{font-size:17px;font-weight:600;letter-spacing:.01em;display:flex;align-items:baseline;gap:10px}
 .section-number{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em}
+#history .section-number{color:var(--jy-yellow)}
+#calendar .section-number{color:var(--jy-green)}
+#cities .section-number{color:var(--jy-polka)}
+#trends .section-number{color:var(--jy-white)}
+.section-head{position:relative}
+.section-head::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:64px;border-radius:1px}
+#history .section-head::after{background:var(--jy-yellow)}
+#calendar .section-head::after{background:var(--jy-green)}
+#cities .section-head::after{background:var(--jy-polka)}
+#trends .section-head::after{background:var(--jy-white)}
 .section-note{font-size:12.5px;color:var(--dim)}
 
 /* ===== 活动卡 ===== */
@@ -194,7 +243,10 @@ table.log a:hover{color:var(--accent-soft)}
 
 /* ===== 最佳 / 里程碑 ===== */
 .bests{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
-.best{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px}
+.best{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px;position:relative;overflow:hidden}
+.best::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--jc,var(--line))}
+.best-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--jc,var(--dim));text-transform:uppercase}
+.best-tag::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--jc,var(--dim))}
 .best-k{font-size:12px;color:var(--dim);letter-spacing:.04em}
 .best-v{margin-top:8px;font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
 .best-v small{font-size:13px;font-weight:500;color:var(--dim);margin-left:3px;letter-spacing:0}
@@ -218,6 +270,7 @@ table.log a:hover{color:var(--accent-soft)}
 
 /* ===== 页脚 ===== */
 footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+footer::before{content:"";display:block;width:100%;height:3px;border-radius:2px;margin-bottom:16px;background:linear-gradient(90deg,#0078C8 0 20%,#C8143C 20% 40%,#000000 40% 60%,#FAE100 60% 80%,#32B432 80% 100%)}
 
 @media (max-width:760px){
   .wrap{padding:0 16px 70px}
@@ -304,12 +357,29 @@ html{scroll-behavior:smooth}
 <main class="wrap" id="top">
 
   <section class="hero">
-    <h1 id="hero-title">小可</h1>
+    <h1 id="hero-title"><span class="hero-rainbow" aria-hidden="true"><svg viewBox="0 0 48 48"><clipPath id="hb-clip"><path d="M15 8 L21 4.5 L24 7 L27 4.5 L33 8 L41 12.5 L36.5 21 L32.5 18 L32.5 41.5 L15.5 41.5 L15.5 18 L11.5 21 L7 12.5 Z"/></clipPath><path d="M15 8 L21 4.5 L24 7 L27 4.5 L33 8 L41 12.5 L36.5 21 L32.5 18 L32.5 41.5 L15.5 41.5 L15.5 18 L11.5 21 L7 12.5 Z" fill="#ffffff"/><g clip-path="url(#hb-clip)"><rect x="0" y="7" width="48" height="7" fill="#0078C8"/><rect x="0" y="14" width="48" height="7" fill="#C8143C"/><rect x="0" y="21" width="48" height="7" fill="#000000"/><rect x="0" y="28" width="48" height="7" fill="#FAE100"/><rect x="0" y="35" width="48" height="7" fill="#32B432"/></g><path d="M21 4.5 L24 8.5 L27 4.5" fill="none" stroke="#131313" stroke-width="1.6" stroke-linejoin="round"/></svg></span>小可</h1>
+    <div class="hero-tag">Annual Classification</div>
     <div class="hero-meta">
       <span id="hero-scope"></span>
       <a id="hero-strava" href="https://www.strava.com/athlete/training" target="_blank" rel="noopener noreferrer">在 Strava 查看 ↗</a>
     </div>
+    <div class="hero-strip" aria-hidden="true"><i style="background:var(--jy-yellow)"></i><i style="background:var(--jy-green)"></i><i style="background:var(--jy-polka)"></i><i style="background:var(--jy-white)"></i></div>
     <div class="hero-line" id="hero-line"></div>
+  </section>
+
+  <section class="gt-strip" aria-label="Grand Tours and Monuments">
+    <div class="gt-tours">
+      <span class="gt-tour"><i style="background:var(--gt-giro)"></i>Giro d'Italia</span>
+      <span class="gt-tour"><i style="background:var(--gt-tdf)"></i>Tour de France</span>
+      <span class="gt-tour"><i style="background:var(--gt-vuelta)"></i>Vuelta a España</span>
+    </div>
+    <div class="gt-monuments">
+      <span class="gt-mon" title="Milano-Sanremo"><span class="gt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--msr)" stroke-width="1.6" stroke-linecap="round"><path d="M3 7 Q6.5 4 10 7 T17 7 T23 7"/><path d="M3 12 Q6.5 9 10 12 T17 12 T23 12"/><path d="M3 17 Q6.5 14 10 17 T17 17 T23 17"/></svg></span><b>MSR</b>Milano-Sanremo</span>
+      <span class="gt-mon" title="Tour of Flanders"><span class="gt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--rvl)" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="6" width="5" height="5" rx="1.5"/><rect x="10" y="6" width="5" height="5" rx="1.5"/><rect x="16" y="6" width="5" height="5" rx="1.5"/><rect x="4" y="13" width="5" height="5" rx="1.5"/><rect x="10" y="13" width="5" height="5" rx="1.5"/><rect x="16" y="13" width="5" height="5" rx="1.5"/></svg></span><b>RVL</b>Tour of Flanders</span>
+      <span class="gt-mon" title="Paris-Roubaix"><span class="gt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--pr)" stroke-width="1.6" stroke-linejoin="round"><path d="M12 4 L18 7.5 L18 13.5 L12 17 L6 13.5 L6 7.5 Z"/><circle cx="12" cy="10.5" r="1.2" fill="var(--pr)"/></svg></span><b>PR</b>Paris-Roubaix</span>
+      <span class="gt-mon" title="Liège-Bastogne-Liège"><span class="gt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--lbl)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 L11 7 L18 18"/><path d="M14 18 L19.5 11.5 L22 18"/></svg></span><b>LBL</b>Liège-Bastogne-Liège</span>
+      <span class="gt-mon" title="Giro di Lombardia"><span class="gt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gdl)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 C5 10 12 5 19 5 C19 13 14 19 5 19 Z"/><path d="M5 19 L15 9"/></svg></span><b>GDL</b>Giro di Lombardia</span>
+    </div>
   </section>
 
   <section class="summary" id="summary" aria-label="近期运动摘要">
@@ -406,7 +476,12 @@ html{scroll-behavior:smooth}
       <h3>今年之最</h3>
       <span class="section-note" id="bests-note"></span>
     </div>
-    <div class="bests" id="bests-list"></div>
+    <div class="bests" id="bests-list"></div
+    <div class="sub-head">
+      <h3>Jerseys</h3>
+      <span class="section-note">Your annual classifications</span>
+    </div>
+    <div class="jerseys" id="jerseys-list"></div>>
   </section>
 
   <section class="section" id="share">
@@ -600,7 +675,7 @@ html{scroll-behavior:smooth}
     const sideVal = a.elevationGain != null ? fmtInt(a.elevationGain) : '—';
     return '<article class="card">' +
       '<div class="card-body">' +
-        '<div class="card-top"><span class="sport-dot" aria-hidden="true"></span><span>' + sportLabel(a.sport) + '</span></div>' +
+        '<div class="card-top"><span class="sport-dot" aria-hidden="true" style="background:' + (a.sport === 'VirtualRide' ? 'var(--jy-green)' : 'var(--jy-yellow)') + '"></span><span>' + sportLabel(a.sport) + '</span></div>' +
         (name ? '<p class="card-name" title="' + name.replace(/"/g, '&quot;') + '">' + name + '</p>' : '') +
         '<p class="card-dist num">' + fmtKm(a.distanceKm) + '<small>km</small></p>' +
         '<div class="card-meta">' +
@@ -844,24 +919,66 @@ html{scroll-behavior:smooth}
     });
     const dayBest = topGroup(a => a.date, md);
 
-    const item = (k, v, small, a, extra, label) => {
+    const item = (k, v, small, a, extra, label, jc, tag) => {
       const when = label ? label
         : (a ? a.date.replace(/-/g, '.') + ' · ' + sportLabel(a.sport) + (extra ? ' · ' + extra : '') : '—');
       const link = a && a.url ? ' · <a href="' + a.url + '" target="_blank" rel="noopener noreferrer">查看 ↗</a>' : '';
-      return '<div class="best"><p class="best-k">' + k + '</p>' +
+      return '<div class="best" style="--jc:' + jc + '"><span class="best-tag">' + tag + '</span><p class="best-k">' + k + '</p>' +
         '<p class="best-v num">' + v + (small ? '<small>' + small + '</small>' : '') + '</p>' +
         '<p class="best-m">' + when + link + '</p></div>';
     };
 
     $('#bests-list').innerHTML = [
-      item('最远的一次', long ? fmtKm(long.distanceKm) : '—', 'km', long),
-      item('最久的一次', dur ? fmtDurCN(dur.durationSec) : '—', '', dur),
-      item('单次爬升最多', climb ? fmtInt(climb.elevationGain) : '—', 'm', climb, climb ? fmtKm1(climb.distanceKm) + ' km' : ''),
-      item('单月里程最高', monthBest ? fmtInt(monthBest.km) : '—', 'km', null, null, monthBest ? monthBest.label : ''),
-      item('单周里程最高', weekBest ? fmtInt(weekBest.km) : '—', 'km', null, null, weekBest ? weekBest.label : ''),
-      item('最忙的一天', dayBest ? fmtInt(dayBest.km) : '—', 'km', null, null, dayBest ? dayBest.label : '')
+      item('最远的一次', long ? fmtKm(long.distanceKm) : '—', 'km', long, null, null, 'var(--jy-yellow)', 'GC'),
+      item('最久的一次', dur ? fmtDurCN(dur.durationSec) : '—', '', dur, null, null, 'var(--jy-green)', 'Sprint'),
+      item('单次爬升最多', climb ? fmtInt(climb.elevationGain) : '—', 'm', climb, climb ? fmtKm1(climb.distanceKm) + ' km' : '', null, 'var(--jy-polka)', 'KOM'),
+      item('单月里程最高', monthBest ? fmtInt(monthBest.km) : '—', 'km', null, null, monthBest ? monthBest.label : '', 'var(--jy-white)', 'Stage'),
+      item('单周里程最高', weekBest ? fmtInt(weekBest.km) : '—', 'km', null, null, weekBest ? weekBest.label : '', 'var(--jy-white)', 'Stage'),
+      item('最忙的一天', dayBest ? fmtInt(dayBest.km) : '—', 'km', null, null, dayBest ? dayBest.label : '', 'var(--jy-white)', 'Stage')
     ].join('');
     $('#bests-note').textContent = '基于 ' + YEAR_ACT.length + ' 条记录';
+  }
+
+  // ---------- 年度领骑衫 ----------
+  const SHIRT_PATH = 'M15 8 L21 4.5 L24 7 L27 4.5 L33 8 L41 12.5 L36.5 21 L32.5 18 L32.5 41.5 L15.5 41.5 L15.5 18 L11.5 21 L7 12.5 Z';
+  function jerseySVG(kind) {
+    let inner;
+    if (kind === 'rainbow') {
+      const cols = ['#0078C8', '#C8143C', '#000000', '#FAE100', '#32B432'];
+      inner = '<path d="' + SHIRT_PATH + '" fill="#ffffff"/>' +
+        '<clipPath id="rc-shirt-clip"><path d="' + SHIRT_PATH + '"/></clipPath>' +
+        '<g clip-path="url(#rc-shirt-clip)">' +
+        cols.map((c, i) => '<rect x="0" y="' + (7 + i * 7) + '" width="48" height="7" fill="' + c + '"/>').join('') +
+        '</g>';
+    } else if (kind === 'polka') {
+      const dots = [[16, 15], [28, 13], [22, 23], [30, 27], [15, 29], [25, 33], [19, 19], [27, 35]];
+      inner = '<path d="' + SHIRT_PATH + '" fill="#ffffff"/>' +
+        dots.map(d => '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="2.6" fill="#E30613"/>').join('');
+    } else {
+      const fill = kind === 'gc' ? '#F7D117' : kind === 'green' ? '#1E9E3A' : '#f5f5f5';
+      const stroke = kind === 'white' ? ' stroke="#353535" stroke-width="1.4"' : '';
+      inner = '<path d="' + SHIRT_PATH + '" fill="' + fill + '"' + stroke + '/>';
+    }
+    const neck = '<path d="M21 4.5 L24 8.5 L27 4.5" fill="none" stroke="#131313" stroke-width="1.6" stroke-linejoin="round"/>';
+    return '<svg viewBox="0 0 48 48" aria-hidden="true">' + inner + neck + '</svg>';
+  }
+
+  function renderJerseys() {
+    const totalClimb = YEAR_ACT.reduce((t, a) => t + (a.elevationGain || 0), 0);
+    const longest = best(YEAR_ACT, 'distanceKm');
+    const list = [
+      { kind: 'rainbow', k: 'WORLD', en: 'CHAMPION', v: fmtInt(Math.floor(TOT.duration / 3600)), u: 'h', m: 'Season Champion' },
+      { kind: 'gc', k: 'GC', en: 'JERSEY', v: fmtInt(TOT.distance), u: 'km', m: 'Total Distance' },
+      { kind: 'polka', k: 'KOM', en: 'MOUNTAINS', v: fmtInt(totalClimb), u: 'm', m: 'King of the Mountains' },
+      { kind: 'green', k: 'SPRINT', en: 'POINTS', v: fmtInt(TOT.count), u: 'rides', m: 'Points Leader' },
+      { kind: 'white', k: 'STAGE', en: 'WINNER', v: longest ? fmtKm1(longest.distanceKm) : '—', u: 'km', m: 'Longest Single Ride' }
+    ];
+    $('#jerseys-list').innerHTML = list.map(j =>
+      '<div class="jersey"><div class="jy-shirt">' + jerseySVG(j.kind) + '</div>' +
+      '<p class="jy-k">' + j.k + '<span class="jy-en">' + j.en + '</span></p>' +
+      '<p class="jy-v num">' + j.v + (j.u ? '<small>' + j.u + '</small>' : '') + '</p>' +
+      '<p class="jy-m">' + j.m + '</p></div>'
+    ).join('');
   }
 
   // ---------- 分享卡片 ----------
@@ -1281,6 +1398,7 @@ html{scroll-behavior:smooth}
     renderCities();
     renderBars();
     renderBests();
+    renderJerseys();
     drawShare();
 
     $('#foot-left').textContent = '数据来自 Intervals.icu · 自动同步';
