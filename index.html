@@ -999,8 +999,8 @@ html{scroll-behavior:smooth}
     ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
 
     const SHARE_RB = ['#0078C8', '#C8143C', '#262626', '#FAE100', '#32B432'];
-    const rseg = 72 / 5;
-    SHARE_RB.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(M, 96 + i * rseg, 6, rseg + 1); });
+    const rseg = 14, rstart = 97;
+    SHARE_RB.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(M, rstart + i * rseg, 6, rseg); });
     ctx.fillStyle = INK;
     ctx.font = '700 46px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText('小可Cyclist', M + 26, 132);
