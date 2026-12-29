@@ -1073,7 +1073,14 @@ html{scroll-behavior:smooth}
     ctx.moveTo(M, 1780); ctx.lineTo(W - M, 1780); ctx.stroke();
     ctx.textAlign = 'left'; ctx.fillStyle = INK;
     ctx.font = '600 32px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('最远一次 ' + (long ? fmtKm1(long.distanceKm) + ' km · ' + long.date.replace(/-/g, '.') : '—'), M, 1840);
+    const md = long ? (String(+long.date.slice(5, 7)) + '.' + long.date.slice(8, 10)) : '';
+    const lbl = long ? ('最远一次 ' + fmtKm1(long.distanceKm) + ' km · 独库起点 · ' + md) : '最远一次 —';
+    if (long) {
+      const rr = 4.5, ry = 1829;
+      ctx.strokeStyle = ACC; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(M + rr, ry, rr, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.fillText(lbl, long ? (M + 4.5 * 2 + 13) : M, 1840);
     ctx.textAlign = 'right'; ctx.fillStyle = DIM;
     ctx.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText('XIAOKE.CYCLIST', W - M, 1840);
@@ -1084,7 +1091,7 @@ html{scroll-behavior:smooth}
   const SHARE_COFF = {
     '克拉玛依': [16, -14, 'left'], '托里': [-14, -12, 'right'], '乌苏': [-14, -12, 'right'],
     '沙湾': [14, 20, 'left'], '博乐': [-14, 2, 'right'], '尼勒克': [14, 10, 'left'], '昭苏': [-14, 20, 'right'],
-    '奎屯': [10, 34, 'left'],
+    '奎屯': [12, -12, 'left'],
     '胡杨河': [-14, -16, 'right']
   };
 
@@ -1092,7 +1099,7 @@ html{scroll-behavior:smooth}
   const SCENIC_COL = '#8fa8b8';
   const SHARE_SCENIC = [
     { n: '赛里木湖', lon: 81.172193, lat: 44.604112, ox: 6, oy: 38, al: 'center' },
-    { n: '乌苏佛山森林公园', lon: 84.554634, lat: 44.125910, ox: 0, oy: 28, al: 'center' },
+    { n: '乌苏佛山森林公园', lon: 84.554634, lat: 44.125910, ox: 0, oy: 36, al: 'center' },
     { n: '唐布拉百里画廊', lon: 83.919793, lat: 43.718426, ox: 0, oy: 26, al: 'center' },
     { n: '魔鬼城', lon: 85.733205, lat: 46.135149, ox: -14, oy: 6, al: 'right' },
     { n: '独库起点', lon: 84.886700, lat: 44.327600, ox: -16, oy: 10, al: 'right', acc: 1 }
